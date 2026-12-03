@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#131921">
     <meta name="description" content="Demonstração local de catálogo e carrinho do projeto Amazon MVP.">
-    <title>Amazon MVP — demonstração local</title>
+    <title>Amazon MVP</title>
     <link rel="stylesheet" href="styles.css">
     <script src="catalog.js" defer></script>
     <script src="app.js" defer></script>
@@ -14,7 +14,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#inicio" aria-label="Amazon MVP, início">
-          <span class="brand-copy"><strong>amazon<span>mvp</span></strong><small>demo educacional</small></span>
+          <span class="brand-copy"><strong>Amazon</strong></span>
         </a>
 
         <form class="search" id="search-form" role="search">
@@ -30,7 +30,7 @@
         </a>
       </div>
     </header>
-    <div class="notice"><strong>Todos</strong><span>Ofertas do dia</span><span>Mais vendidos</span><span>Eletrônicos</span><span>Casa</span><em>Demonstração local — nenhuma compra é enviada</em></div>
+    <div class="notice"><strong>Todos</strong><span>Ofertas do dia</span><span>Mais vendidos</span><span>Eletrônicos</span><span>Casa</span></div>
 
     <main id="inicio" class="page">
       <section class="hero" aria-labelledby="hero-title">
@@ -78,7 +78,7 @@
           <div class="cart-summary">
             <div><span>Subtotal demonstrativo</span><strong id="cart-subtotal">R$ 0,00</strong></div>
             <small>Frete e pagamento não são calculados nesta versão.</small>
-            <button id="checkout-button" class="checkout-button" type="button" disabled>Simular compra</button>
+            <button id="checkout-button" class="checkout-button" type="button" disabled>Finalizar compra</button>
           </div>
         </aside>
       </div>
@@ -95,8 +95,8 @@
       <div id="checkout-step">
         <h2 id="dialog-title">Quase lá.</h2>
         <p id="dialog-summary" class="dialog-summary"></p>
-        <p class="dialog-note">Esta ação não envia um pedido nem processa pagamento. Ela apenas demonstra o fim do fluxo.</p>
-        <div class="dialog-actions"><button id="confirm-order" class="checkout-button" type="button">Confirmar demonstração</button><button id="keep-shopping" class="text-button" type="button">Continuar comprando</button></div>
+        <!-- <p class="dialog-note">Esta ação não envia um pedido nem processa pagamento. Ela apenas demonstra o fim do fluxo.</p> -->
+        <div class="dialog-actions"><button id="confirm-order" class="checkout-button" type="button">Confirmar compra</button><button id="keep-shopping" class="text-button" type="button">Continuar comprando</button></div>
       </div>
       <div id="order-success" class="order-success" hidden>
         <h2 id="success-title">Compra concluída.</h2>

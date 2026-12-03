@@ -35,7 +35,6 @@ a { color: inherit; text-underline-offset: 4px; }
 .brand { display: inline-flex; width: fit-content; align-items: center; gap: 10px; text-decoration: none; }
 .brand-copy { display: grid; line-height: 1.1; }
 .brand-copy strong { position: relative; width: fit-content; color: #fff; font: 700 25px/1 var(--font-display); letter-spacing: -.04em; }
-.brand-copy strong::after { position: absolute; right: 1px; bottom: -5px; width: 63px; height: 3px; border-radius: 50%; background: var(--ember); content: ''; transform: rotate(4deg); }
 .brand-copy strong span { color: #fff; font-size: 13px; margin-left: 3px; }
 .brand-copy small { margin-top: 8px; color: #ddd; font-size: 11px; }
 .search { min-width: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 14px; border: 0; border-radius: 8px; background: #fff; overflow: hidden; }

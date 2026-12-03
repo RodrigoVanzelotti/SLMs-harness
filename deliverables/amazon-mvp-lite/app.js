@@ -151,7 +151,7 @@
     }, 0);
     $('#checkout-step').hidden = false;
     $('#order-success').hidden = true;
-    $('#dialog-summary').textContent = `${count} ${count === 1 ? 'item' : 'itens'} · ${money(total / 100)}. Valores apenas demonstrativos.`;
+    $('#dialog-summary').textContent = `${count} ${count === 1 ? 'item' : 'itens'} · ${money(total / 100)}`;
     dialog.showModal();
   }
 
