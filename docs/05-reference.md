@@ -184,7 +184,7 @@ only by case are an error.
 | `run` | `--unit ID` (repeatable), `--max-units N` | Build units |
 | `status` | – | Units by level with status, attempts, and notes; milestones; summary |
 | `prompt UNIT` | `--fix` | Print the exact prompt and token estimates |
-| `reset [UNIT ...]` | `--escalated`, `--all` | Send units back to pending. Logs and attempt files are kept |
+| `reset [UNIT ...]` | `--escalated`, `--all`, `--preserve-failure-context` | Send units back to pending; optionally seed the next fix prompt with the last failure |
 | `report` | `--all`, `--json` | Metrics for one run, or a table of all runs |
 
 Common options: `-p/--project` (default `.`), `-c/--config` (default `harness.yaml`), and

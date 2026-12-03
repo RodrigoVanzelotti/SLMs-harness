@@ -55,6 +55,18 @@ def block(text: str) -> str:
     return text
 
 
+def oracle_text(rel: str, text: str) -> str:
+    if rel != "apps/storefront/test/orders.spec.ts":
+        return text
+    # The orders fixtures assume NOW, while the component otherwise reads the real clock.
+    imports = "import { afterEach, describe, expect, it, vi }"
+    clock = "const NOW = new Date('2026-09-29T12:00:00Z');"
+    assert imports in text and clock in text, "The original orders test fixture changed"
+    return text.replace(imports, "import { afterEach, beforeEach, describe, expect, it, vi }").replace(
+        clock, clock + "\nbeforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(NOW); });\nafterEach(() => vi.useRealTimers());"
+    )
+
+
 def remove_tree(path: Path) -> None:
     """shutil.rmtree, retried: on Windows a file indexer or antivirus can hold a folder for a moment."""
     for attempt in range(10):
@@ -75,6 +87,8 @@ def contract_path(rel: str) -> Path:
 
 
 def max_output_tokens(replay: str) -> int:
+    # Keep the original Windows planner's budgets identical on Linux.
+    replay = replay.replace("\r\n", "\n").replace("\n", "\r\n")
     estimate = math.ceil(len(replay) / 3.5 * 1.4)
     return max(512, math.ceil(estimate / 256) * 256)
 
@@ -215,10 +229,12 @@ def main(original: Path, extract_file: Path) -> None:
         target = tests / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(original / rel, target)
+        if rel == "apps/storefront/test/orders.spec.ts":
+            target.write_text(oracle_text(rel, target.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     for split in data["splitFiles"]:
         target = tests / split["rel"]
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(split["text"], encoding="utf-8", newline="\n")
+        target.write_text(oracle_text(split["from"], split["text"]), encoding="utf-8", newline="\n")
     for rel, payload in CHECK_FILES.items():
         target = PROJECT / rel
         target.parent.mkdir(parents=True, exist_ok=True)

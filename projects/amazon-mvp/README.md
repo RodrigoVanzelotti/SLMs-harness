@@ -11,10 +11,13 @@ one unit at a time, with a small language model. The target is a pnpm TypeScript
 The folder is independent of the harness: the harness reads it and never changes it, and
 nothing here is part of the harness.
 
-**Status (2026-11-16):** the bundle is complete and verified offline (see
-[Verification](#verification)). It has not yet run with the project's real test runners,
-because their npm packages were not installed on the machine that produced it, and it has not
-yet run with a real model. [docs/plan.md](docs/plan.md) explains every decision behind it.
+**Status (2026-11-19):** the PCAD replay passed all 378 model units and all 44 milestones
+with the real runners, PostgreSQL, TypeScript and Next.js. The first Qwen 2.5 Coder 7B
+Q4_K_M experiment at 32k context finished with 233 accepted units, 23 escalated and
+122 blocked (510 provided units excluded); 5/44 milestones passed. Full reconstruction
+was not achieved. See [PCAD execution record](../../pcad/STATUS.md) and the preserved
+`runs/pcad-qwen25-7b-r1/relatorio-final.md` for results. [docs/plan.md](docs/plan.md)
+explains the original planning decisions.
 
 ## What is in it
 
@@ -128,11 +131,15 @@ available.
 | Equivalence of the replayed workspace with the original repository | 0 differences in 248 assembled source files and 502 copied files. Checked: declarations, import bindings, the position of side-effect imports, and directives |
 | Pure tests (no React, Nest, zod, DOM or module mocks) with `run-pure` | All pass on the original repository. On the replayed workspace, 79 files (original suites, per-unit splits, and all 49 new tests) pass. The 101 that need the real runners are reported as skipped, not passed |
 
-What remains unverified until step 2 runs on a machine with the packages:
+The following were unverified on the original development machine and subsequently
+passed in the PCAD reference replay (job 838721):
 
 - The React, Nest and Prisma tests.
 - The type-check and build milestones.
 - The 8 database suites.
+
+The generated Qwen workspace was assessed separately and failed type checking and
+Next.js build. The reference replay's success must not be counted as model success.
 
 ## Deviations from the original
 
@@ -141,6 +148,8 @@ What remains unverified until step 2 runs on a machine with the packages:
 - **Source files are assembled from regions.** Each unit is one region between `// >>>` and `// <<<` markers, and the imports sit in one merged header. This changes layout, not meaning: the equivalence check compares meaning.
 - **Extra `import type` lines** give the model the types it sees in its dependencies' signatures. They are type-only, so they change nothing at run time.
 - **Inferred return types:** where the original relied on inference, some signatures show the return type the compiler inferred.
+- **Deterministic test clock:** the orders suite and its splits freeze only Date at their existing NOW fixture. Assertions are unchanged; equivalence checks this adaptation explicitly.
+- **Test runner compatibility:** Jest uses its exported CLI path, and pnpm exposes the Express version already pinned by Nest in the lockfile for isolated decorator transpilation. No dependency version was added or changed.
 
 ## Safety notes
 

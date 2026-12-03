@@ -66,6 +66,8 @@ class Orchestrator:
         self.root = Path(project_root).resolve()
         self.config = load_config(self.root / config_file)
         self.project = load_project(self.root)
+        self._unit_impact = (dag.descendant_counts(self.project.units)
+                             if dag.find_cycle(self.project.units) is None else {})
         self.adapter = get_adapter(self.project.language)
         self.run_name = run_name or self.config.run_name
         problem = name_problem(self.run_name)
@@ -213,7 +215,8 @@ class Orchestrator:
 
     # -- main loop
 
-    def run(self, only: Sequence[str] | None = None, max_units: int | None = None) -> int:
+    def run(self, only: Sequence[str] | None = None, max_units: int | None = None,
+            with_dependencies: bool = False) -> int:
         """Build units until everything is done, blocked, or a limit is reached.
 
         Returns 0 when nothing failed, 1 when units or milestones were escalated
@@ -223,6 +226,8 @@ class Orchestrator:
         unknown = sorted(set(only or ()) - set(self.project.units))
         if unknown:
             raise HarnessError(f"Unknown unit(s): {', '.join(unknown)}")
+        scope = (dag.closure(self.project.units, only) if only and with_dependencies
+                 else set(only or ()))
         with self.state.lock():
             self.sync()
             self.require_importable()
@@ -246,9 +251,9 @@ class Orchestrator:
                     self.check_milestones()
                     if max_units is not None and processed >= max_units:
                         break
-                    ready = dag.ready(self.project.units, self.statuses())
-                    if only:
-                        ready = [uid for uid in ready if uid in only]
+                    ready = dag.ready(self.project.units, self.statuses(), self._unit_impact)
+                    if scope:
+                        ready = [uid for uid in ready if uid in scope]
                     if not ready:
                         break
                     self.process_unit(self.project.units[ready[0]])
@@ -315,6 +320,9 @@ class Orchestrator:
         self.echo(f"[{unit.id}] {'repairing for milestone ' + str(label) if repair else 'implementing'}")
 
         best = seed
+        if best is None and not repair and entry.get("last_error"):
+            stage = entry.get("last_stage", "unknown")
+            best = Verdict(False, stage, self.checker.rank(stage), entry.get("last_code"), entry["last_error"])
         samples_used = 0
         attempts = self.config.run.max_attempts
         for attempt in range(1, attempts + 1):
@@ -462,7 +470,7 @@ class Orchestrator:
             self.state.log("unit_repaired", unit=unit.id, milestone=label, attempts=attempt, samples=samples)
             self.echo(f"[{unit.id}] repaired")
         else:
-            self.state.update_unit(unit.id, status="done", attempts=attempt, samples=samples,
+            self.state.update_unit(unit.id, status="done", attempts=attempt, samples=samples, last_code=None,
                                    fingerprint=current, tests_hash=self.tests_hash(unit.tests),
                                    last_stage=None, last_error=None, reason=None)
             self.state.log("unit_done", unit=unit.id, attempts=attempt, samples=samples)
@@ -479,7 +487,7 @@ class Orchestrator:
             title = f"{unit.id} (repair for milestone {label})"
         else:
             self.state.update_unit(unit.id, status="escalated", attempts=attempts, last_stage=stage,
-                                   last_error=error, reason=reason,
+                                   last_error=error, last_code=verdict.code if verdict else None, reason=reason,
                                    fingerprint=fingerprint(unit, self.project.units),
                                    tests_hash=self.tests_hash(unit.tests))
             self.state.log("unit_escalated", unit=unit.id, stage=stage, reason=reason)
@@ -667,7 +675,8 @@ class Orchestrator:
             rows.append((uid, units[uid].kind, units[uid].type, status, str(attempts), depth[uid], note))
         return rows
 
-    def reset(self, unit_ids: Sequence[str] = (), escalated: bool = False, everything: bool = False) -> list[str]:
+    def reset(self, unit_ids: Sequence[str] = (), escalated: bool = False, everything: bool = False,
+              preserve_failure_context: bool = False) -> list[str]:
         """Send units (and milestones) back to pending. Logs and attempt files are kept."""
         units = self.project.units
         unknown = sorted(set(unit_ids) - set(units))
@@ -679,8 +688,12 @@ class Orchestrator:
                 targets |= {uid for uid in units if self.state.status(uid) == "escalated"}
             targets = {uid for uid in targets if units[uid].type != "provided"}
             for uid in targets:
-                rounds = self.state.unit(uid).get("rounds", 0)
-                self.state.data["units"][uid] = {"status": "pending", "attempts": 0, "rounds": rounds}
+                previous = self.state.unit(uid)
+                entry = {"status": "pending", "attempts": 0, "rounds": previous.get("rounds", 0)}
+                if preserve_failure_context:
+                    entry.update({key: previous[key] for key in ("last_stage", "last_error", "last_code")
+                                  if previous.get(key) is not None})
+                self.state.data["units"][uid] = entry
                 self.state.drop_accepted(uid)
             for mid, milestone in self.project.milestones.items():
                 entry = self.state.milestone(mid)

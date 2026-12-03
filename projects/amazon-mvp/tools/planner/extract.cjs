@@ -1012,15 +1012,28 @@ for (const rel of testRels) {
   // finished before the test can pass, exactly as if the test imported them.
   const readFiles = (node) => {
     const out = new Set();
-    const bases = [path.posix.dirname(rel), 'apps/storefront/src', 'apps/storefront', 'apps/api/src', 'apps/api', ''];
+    const bases = [path.posix.dirname(rel), 'apps/storefront/src/app', 'apps/storefront/src', 'apps/storefront', 'apps/api/src', 'apps/api', ''];
     const visit = (n) => {
       if (ts.isStringLiteralLike(n) && /\.(tsx?|mts)$/.test(n.text) && !n.text.startsWith('.')) {
+        const ambiguous = !n.text.includes('/') && Object.keys(files).filter((file) => path.posix.basename(file) === n.text);
+        if (ambiguous && ambiguous.length > 1) {
+          sawPattern = true;
+          for (const u of Object.values(units)) if (ambiguous.includes(u.rel) && !mocked.has(u.rel)) out.add(u.id);
+          return;
+        }
+        let matched = false;
         for (const base of bases) {
           const candidate = path.posix.normalize(path.posix.join(base, n.text));
           if (files[candidate]) {
+            matched = true;
             for (const u of Object.values(units)) if (u.rel === candidate && !mocked.has(candidate)) out.add(u.id);
             break;
           }
+        }
+        if (!matched && !n.text.includes('/')) {
+          const candidates = Object.keys(files).filter((file) => path.posix.basename(file) === n.text);
+          if (candidates.length > 1) sawPattern = true;
+          for (const u of Object.values(units)) if (candidates.includes(u.rel) && !mocked.has(u.rel)) out.add(u.id);
         }
       }
       ts.forEachChild(n, visit);

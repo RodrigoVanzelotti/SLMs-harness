@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OrderResponse } from '@amazon-mvp/api-contract';
 import { CartProvider } from '../src/features/cart/cart-provider';
 import { OrdersView } from '../src/features/orders/orders-view';
@@ -54,6 +54,8 @@ const order = (
 });
 
 const NOW = new Date('2026-09-29T12:00:00Z');
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(NOW); });
+afterEach(() => vi.useRealTimers());
 const ORDERS = [
   order('o1', '2026-08-10T13:32:00Z', 'Controle Sem Fio para Console, Preto', {
     status: 'FULFILLED',

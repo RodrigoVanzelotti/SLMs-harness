@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#131921">
+    <meta name="description" content="Demonstração local de catálogo e carrinho do projeto Amazon MVP.">
+    <title>Amazon MVP — demonstração local</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="catalog.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Amazon MVP, início">
+          <span class="brand-copy"><strong>amazon<span>mvp</span></strong><small>demo educacional</small></span>
+        </a>
+
+        <form class="search" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Buscar no catálogo</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="search-input" name="q" type="search" placeholder="O que você está procurando?" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </form>
+
+        <a class="cart-jump" href="#carrinho" aria-label="Ir para o carrinho">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3.5 4.5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.4l1.3-5.1H7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg>
+          <span>Sacola</span><b id="cart-count" class="cart-count">0</b>
+        </a>
+      </div>
+    </header>
+    <div class="notice"><strong>Todos</strong><span>Ofertas do dia</span><span>Mais vendidos</span><span>Eletrônicos</span><span>Casa</span><em>Demonstração local — nenhuma compra é enviada</em></div>
+
+    <main id="inicio" class="page">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Ofertas para deixar seu dia mais fácil</h1>
+          <p class="hero-description">Produtos para tecnologia, casa e rotina em uma experiência educacional inspirada na Amazon.</p>
+          <a class="hero-link" href="#catalogo">Ver ofertas</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/macbook.webp" alt="">
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Informações da demonstração">
+        <div><span class="benefit-dot"></span><p><strong>Catálogo de exemplo</strong><small>Produtos e preços ilustrativos</small></p></div>
+        <div><span class="benefit-dot"></span><p><strong>Sacola no navegador</strong><small>Seu carrinho fica salvo neste dispositivo</small></p></div>
+        <div><span class="benefit-dot"></span><p><strong>Compra simulada</strong><small>Nenhum dado pessoal é solicitado</small></p></div>
+      </section>
+
+      <div class="section-heading" id="catalogo">
+        <div><h2>Ofertas em destaque</h2></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+
+      <nav class="filters" id="category-filters" aria-label="Filtrar por categoria"></nav>
+
+      <div class="store-layout">
+        <section class="catalog-area" aria-label="Produtos">
+          <div id="product-grid" class="product-grid"></div>
+          <p id="empty-results" class="empty-results" hidden>Nenhum produto encontrado. Tente outro termo ou categoria.</p>
+        </section>
+
+        <aside class="cart-panel" id="carrinho" aria-labelledby="cart-title">
+          <div class="cart-panel-heading">
+            <div><h2 id="cart-title">Sua sacola</h2></div>
+            <span id="cart-panel-count" class="cart-panel-count">0 itens</span>
+          </div>
+          <div id="cart-lines" class="cart-lines"></div>
+          <div id="cart-empty" class="cart-empty">
+            <span class="cart-empty-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M7 9h4l4 19h16l4-14H13M17 34a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM29 34a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p>Sua sacola está vazia</p><small>Adicione um produto para começar.</small>
+          </div>
+          <div class="cart-summary">
+            <div><span>Subtotal demonstrativo</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+            <small>Frete e pagamento não são calculados nesta versão.</small>
+            <button id="checkout-button" class="checkout-button" type="button" disabled>Simular compra</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner"><span>AMAZON MVP</span><p>Protótipo educacional. Catálogo, preços e pedidos são fictícios.</p><a href="#inicio">Voltar ao início</a></div>
+    </footer>
+
+    <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+
+    <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top"><span class="dialog-mark" aria-hidden="true">✓</span><button id="dialog-close" class="dialog-close" type="button" aria-label="Fechar">×</button></div>
+      <div id="checkout-step">
+        <h2 id="dialog-title">Quase lá.</h2>
+        <p id="dialog-summary" class="dialog-summary"></p>
+        <p class="dialog-note">Esta ação não envia um pedido nem processa pagamento. Ela apenas demonstra o fim do fluxo.</p>
+        <div class="dialog-actions"><button id="confirm-order" class="checkout-button" type="button">Confirmar demonstração</button><button id="keep-shopping" class="text-button" type="button">Continuar comprando</button></div>
+      </div>
+      <div id="order-success" class="order-success" hidden>
+        <h2 id="success-title">Compra concluída.</h2>
+        <p id="success-copy"></p>
+        <button id="success-close" class="checkout-button" type="button">Voltar ao catálogo</button>
+      </div>
+    </dialog>
+  </body>
+</html>

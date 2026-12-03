@@ -1,0 +1,71 @@
+run_name: pcad-qwen25-14b-full-exploratory-r1
+model:
+  backend: openai
+  base_url: http://localhost:11434/v1
+  model: qwen2.5-coder:14b
+  context_window: 32768
+  max_output_tokens: 2048
+  temperature: 0.2
+  exploration_temperature: 0.7
+  timeout_s: 600
+budget:
+  chars_per_token: 3.5
+  safety_margin: 0.9
+  max_error_tokens: 700
+run:
+  samples: 3
+  sampling: lazy
+  max_attempts: 3
+  regression: related
+  max_milestone_repairs: 6
+checks:
+  cwd: '{workspace}'
+  env:
+    APP_ENV: test
+    NEXT_TELEMETRY_DISABLED: '1'
+    HOME: /tmp/home
+    XDG_CACHE_HOME: /cache
+    npm_config_store_dir: /cache/pnpm
+    CI: 'true'
+  inherit_env:
+  - PATH
+  - PATHEXT
+  - SYSTEMROOT
+  - SYSTEMDRIVE
+  - WINDIR
+  - COMSPEC
+  - OS
+  - TEMP
+  - TMP
+  - TMPDIR
+  - HOME
+  - USERPROFILE
+  - HOMEDRIVE
+  - HOMEPATH
+  - APPDATA
+  - LOCALAPPDATA
+  - PROGRAMDATA
+  - PROGRAMFILES
+  - PROGRAMFILES(X86)
+  - NUMBER_OF_PROCESSORS
+  - PROCESSOR_ARCHITECTURE
+  - USERNAME
+  - USER
+  - LANG
+  - LC_*
+  - TZ
+  - PNPM_HOME
+  - DATABASE_URL
+  preflight:
+  - name: setup
+    command:
+    - node
+    - tools/harness-test.mjs
+    - --setup
+    timeout_s: 1800
+  tests:
+    command:
+    - node
+    - tools/harness-test.mjs
+    - '{tests}'
+    timeout_s: 900

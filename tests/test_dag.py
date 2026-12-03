@@ -42,3 +42,11 @@ def test_ready_and_blocked_look_at_indirect_dependencies():
     assert dag.blocked(graph, {"a": "escalated", "b": "done"}) == {"c"}
     assert dag.closure(graph, ["c"]) == {"a", "b", "c"}
     assert dag.dependents(graph, "a") == {"b", "c"}
+
+
+def test_ready_prioritizes_units_that_unblock_more_work():
+    graph = units(make_unit("root"), make_unit("branch", uses=["root"]),
+                  make_unit("leaf", uses=["branch"]), make_unit("independent"))
+    impact = dag.descendant_counts(graph)
+    assert impact["root"] == 2
+    assert dag.ready(graph, {}, impact) == ["root", "independent"]

@@ -74,7 +74,7 @@ function buildShared() {
 }
 
 function setup() {
-  const install = spawnSync('pnpm', ['install', '--frozen-lockfile'], { cwd: ROOT, stdio: 'inherit', shell: true });
+  const install = spawnSync('pnpm', ['install', '--frozen-lockfile', '--public-hoist-pattern=express'], { cwd: ROOT, stdio: 'inherit', shell: true });
   if (install.status !== 0) return false;
   if (!run('database', bin('database', 'prisma/build/index.js'), ['generate'])) return false;
   return buildShared();
@@ -120,7 +120,7 @@ function main(argv) {
     ok = run('apps/storefront', bin('apps/storefront', 'vitest/vitest.mjs'), ['run', ...groups.storefront]) && ok;
   }
   if (groups.apiUnit.length) {
-    ok = run('apps/api', bin('apps/api', 'jest/bin/jest.js'), ['--ci', '--runTestsByPath', ...groups.apiUnit]) && ok;
+    ok = run('apps/api', bin('apps/api', 'jest/bin/jest'), ['--ci', '--runTestsByPath', ...groups.apiUnit]) && ok;
   }
   if (groups.apiE2e.length) {
     if (!process.env.DATABASE_URL) {
@@ -128,7 +128,7 @@ function main(argv) {
       return false;
     }
     ok = run('database', bin('database', 'prisma/build/index.js'), ['migrate', 'deploy']) && ok;
-    ok = run('apps/api', bin('apps/api', 'jest/bin/jest.js'),
+    ok = run('apps/api', bin('apps/api', 'jest/bin/jest'),
       ['--ci', '--config', 'jest.integration.config.js', '--runInBand', '--runTestsByPath', ...groups.apiE2e]) && ok;
   }
   for (const name of groups.checks) ok = check(name) && ok;

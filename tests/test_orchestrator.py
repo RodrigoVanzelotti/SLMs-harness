@@ -68,9 +68,14 @@ def test_escalation_blocks_dependents_and_restores_the_stub(example_project: Pat
     # After the cause is fixed, resetting the escalated unit lets the run finish.
     write_mock(example_project, {"analyze.word_frequencies": [CORRECT_FREQUENCIES]}, name=mock)
     orch = make_orchestrator(example_project, "harness.test.yaml")
-    assert orch.reset(escalated=True) == ["analyze.word_frequencies"]
+    assert orch.reset(escalated=True, preserve_failure_context=True) == ["analyze.word_frequencies"]
     assert orch.run() == 0
     assert orch.state.milestone("m1_cli")["status"] == "done"
+    retry = (orch.state.attempts_dir / "analyze.word_frequencies" / "r2-implement-a1-s1.md").read_text(
+        encoding="utf-8"
+    )
+    assert "- prompt: fix" in retry and "Previous answer:" in retry
+    assert "return {}" in retry and "assert" in retry
 
 
 def test_milestone_failure_is_repaired(example_project: Path):
@@ -126,6 +131,15 @@ def test_best_of_n_sampling(example_project: Path):
     assert orch.run(only=["tokenize.normalize"]) == 0
     entry = orch.state.unit("tokenize.normalize")
     assert entry["status"] == "done" and entry["attempts"] == 1 and entry["samples"] == 2
+
+
+def test_run_with_dependencies_builds_only_the_requested_closure(example_project: Path):
+    orch = make_orchestrator(example_project, write_config(example_project))
+
+    assert orch.run(only=["tokenize.tokenize"], with_dependencies=True) == 0
+    assert orch.state.status("tokenize.normalize") == "done"
+    assert orch.state.status("tokenize.tokenize") == "done"
+    assert orch.state.status("analyze.word_frequencies") == "pending"
 
 
 def test_changed_contract_goes_back_to_pending(example_project: Path):

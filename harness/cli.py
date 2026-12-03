@@ -56,6 +56,8 @@ def _parser() -> argparse.ArgumentParser:
     add("scaffold", "Create or refresh the workspace with a stub for every unit.", cmd_scaffold)
     command = add("run", "Build units with the model until everything is done or blocked.", cmd_run)
     command.add_argument("--unit", action="append", default=None, help="only build this unit (repeatable)")
+    command.add_argument("--with-deps", action="store_true",
+                         help="with --unit, also build its unfinished dependencies")
     command.add_argument("--max-units", type=int, default=None, help="stop after this many units")
     add("status", "Show unit and milestone status.", cmd_status)
     command = add("prompt", "Print the prompt a unit would receive.", cmd_prompt)
@@ -65,6 +67,8 @@ def _parser() -> argparse.ArgumentParser:
     command.add_argument("units", nargs="*")
     command.add_argument("--escalated", action="store_true", help="reset every escalated unit and milestone")
     command.add_argument("--all", action="store_true", dest="everything", help="reset everything")
+    command.add_argument("--preserve-failure-context", action="store_true",
+                         help="seed the next fix prompt with each unit's last failed code and error")
     command = add("report", "Print research metrics for a run.", cmd_report)
     command.add_argument("--all", action="store_true", dest="all_runs", help="compare every run in runs/")
     command.add_argument("--json", action="store_true", help="print JSON")
@@ -115,7 +119,8 @@ def cmd_scaffold(args) -> int:
 
 
 def cmd_run(args) -> int:
-    return _orchestrator(args).run(only=args.unit, max_units=args.max_units)
+    return _orchestrator(args).run(only=args.unit, max_units=args.max_units,
+                                   with_dependencies=args.with_deps)
 
 
 def cmd_status(args) -> int:
@@ -159,7 +164,8 @@ def cmd_prompt(args) -> int:
 def cmd_reset(args) -> int:
     if not (args.units or args.escalated or args.everything):
         raise HarnessError("Name units to reset, or use --escalated or --all.")
-    reset = _orchestrator(args).reset(args.units, escalated=args.escalated, everything=args.everything)
+    reset = _orchestrator(args).reset(args.units, escalated=args.escalated, everything=args.everything,
+                                      preserve_failure_context=args.preserve_failure_context)
     print(f"Reset {len(reset)} unit(s): {', '.join(reset) or '-'}")
     return 0
 

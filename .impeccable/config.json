@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-11-24T15:53:17.279Z",
+        "reason": "User requested an Amazon-like educational storefront; Arial is the intentional offline-safe approximation of Amazon's proprietary UI typeface."
+      }
+    ]
+  }
+}

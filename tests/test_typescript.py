@@ -195,6 +195,8 @@ def test_imports_names_and_locate(ts):
     assert names == {"I", "T", "a", "b", "f", "C"}
     assert ts.syntax_error("export const X = () => <div />;", "a.tsx") is None
     assert ts.syntax_error("export const X = () => <div />;", "a.ts") is not None
+    syntax = ts.syntax_error("const file = `${env}.yaml');\nconst later = 1;", "a.ts")
+    assert "line 2" in syntax and "`${env}.yaml')" in syntax
     output = ("Error: boom\n    at inner (/ws/src/a.ts:12:5)\n    at outer (/ws/src/b.ts:3:1)\n"
               "    at node_modules/jest/x.js:1:1\n ❯ test/a.test.ts:7:3\nsrc/c.ts(4,2): error TS2304")
     frames = ts.locate(output, Path("/ws"))

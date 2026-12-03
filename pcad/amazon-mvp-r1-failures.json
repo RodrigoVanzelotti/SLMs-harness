@@ -1,0 +1,2363 @@
+{
+  "analysis_date": "2026-11-19",
+  "baseline_run": "pcad-qwen25-7b-r1",
+  "scope": "Offline analysis; no model calls or changes to baseline artifacts.",
+  "baseline_evidence_sha256": {
+    "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/status.json": "b45aa6dd40db976db6a85d43dc49bc4c05c0f71b4a3636dc79a588b9042a3d3b",
+    "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/log.jsonl": "25451dfef29eee7faa4a1d39f0cce68fceb28d979345751cb081f724b57a284c",
+    "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/report.json": "412b0cbb6b52d66ce185660229bc3a728ddfa9430d6bf028ede7e41dc5e35200",
+    "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/accepted/sf.features.home.catalog-mock.varied.txt": "831272e9f9369975ea8dbc4964e9cbd0b9bec1af617e2efea39d365393cbfb3c"
+  },
+  "candidate_count": 207,
+  "stage_counts": {
+    "fail at tests": 186,
+    "fail at syntax": 6,
+    "fail at imports": 13,
+    "fail at signature": 2
+  },
+  "trimmed_errors": 100,
+  "top_five_blocked_union": [
+    "sf.app.about.page.AboutPage",
+    "sf.app.about.page.generateMetadata",
+    "sf.app.accessibility.page.AccessibilityPage",
+    "sf.app.accessibility.page.generateMetadata",
+    "sf.app.account-issues.page.AccountIssuesPage",
+    "sf.app.account.page.AccountPage",
+    "sf.app.addresses.page.AddressesPage",
+    "sf.app.advertise.page.AdvertisePage",
+    "sf.app.advertise.page.generateMetadata",
+    "sf.app.amazon-science.page.AmazonSciencePage",
+    "sf.app.amazon-science.page.generateMetadata",
+    "sf.app.associates.page.AssociatesPage",
+    "sf.app.associates.page.generateMetadata",
+    "sf.app.brand-protection.page.BrandProtectionPage",
+    "sf.app.brand-protection.page.generateMetadata",
+    "sf.app.careers.page.CareersPage",
+    "sf.app.careers.page.generateMetadata",
+    "sf.app.cart.page.CartPage",
+    "sf.app.checkout.page.CheckoutPage",
+    "sf.app.community.page.CommunityPage",
+    "sf.app.community.page.generateMetadata",
+    "sf.app.conditions-of-use.page.ConditionsOfUsePage",
+    "sf.app.content-and-devices.page.ContentAndDevicesPage",
+    "sf.app.corporate-information.page.CorporateInformationPage",
+    "sf.app.corporate-information.page.generateMetadata",
+    "sf.app.credit-card.page.CreditCardPage",
+    "sf.app.gift-cards.page.GiftCardsPage",
+    "sf.app.help.page.HelpPage",
+    "sf.app.layout.RootLayout",
+    "sf.app.lists.page.ListsPage",
+    "sf.app.login.page.LoginPage",
+    "sf.app.messages.page.MessagesPage",
+    "sf.app.orders._orderId_.page.OrderDetailPage",
+    "sf.app.orders.page.OrdersPage",
+    "sf.app.page.HomePage",
+    "sf.app.payment-methods.page.PaymentMethodsPage",
+    "sf.app.points.page.PointsPage",
+    "sf.app.press.page.PressPage",
+    "sf.app.press.page.generateMetadata",
+    "sf.app.prime.page.PrimePage",
+    "sf.app.privacy.page.PrivacyPage",
+    "sf.app.products._productId_.layout.ProductLayout",
+    "sf.app.products._productId_.page.ProductDetailPage",
+    "sf.app.products._productId_.page.generateMetadata",
+    "sf.app.products._productId_.review.page.WriteReviewPage",
+    "sf.app.products.page.ProductsPage",
+    "sf.app.publish.page.PublishPage",
+    "sf.app.publish.page.generateMetadata",
+    "sf.app.recalls.page.RecallsPage",
+    "sf.app.refunds.page.RefundsPage",
+    "sf.app.register.page.RegisterPage",
+    "sf.app.returns.page.ReturnsPage",
+    "sf.app.security.page.SecurityPage",
+    "sf.app.sell.page.SellPage",
+    "sf.app.shipping.page.ShippingPage",
+    "sf.app.subscribe-and-save.page.SubscribeAndSavePage",
+    "sf.app.subscriptions.page.SubscriptionsPage",
+    "sf.app.supply.page.SupplyPage",
+    "sf.app.supply.page.generateMetadata",
+    "sf.components.amazon.account-menu.AccountMenu",
+    "sf.components.amazon.amazon-header.AmazonHeader",
+    "sf.components.amazon.category-section.CategorySection",
+    "sf.components.amazon.product-card.ProductCard",
+    "sf.components.amazon.product-collections.ProductCollections",
+    "sf.components.amazon.product-section.ProductSection",
+    "sf.components.navigation.Navigation",
+    "sf.features.account.account-shell.AccountShell",
+    "sf.features.account.lists-view.ListsView",
+    "sf.features.auth.auth-form.AuthForm",
+    "sf.features.auth.login-identifier-form.LoginIdentifierForm",
+    "sf.features.auth.session-actions.SessionActions",
+    "sf.features.browse.browse-model.brandFacet",
+    "sf.features.browse.browse-model.buildCategoryTree",
+    "sf.features.browse.browse-model.categoryTrail",
+    "sf.features.browse.browse-model.departmentFacet",
+    "sf.features.browse.browse-server.loadBrowse",
+    "sf.features.browse.browse-server.searchDepartments",
+    "sf.features.browse.browse-view.BrowseResults",
+    "sf.features.browsing-history.browsing-history-menu.BrowsingHistoryMenu",
+    "sf.features.browsing-history.browsing-history-menu.BrowsingHistoryStrip",
+    "sf.features.cart.cart-content.CartContent",
+    "sf.features.checkout.checkout-content.CheckoutContent",
+    "sf.features.corporate.corporate-content.getCorporatePage",
+    "sf.features.corporate.corporate-shell.CorporatePageShell",
+    "sf.features.corporate.corporate-shell.corporateMetadata",
+    "sf.features.customer-pages.customer-page.CustomerPageLayout",
+    "sf.features.help.help-center.HelpCenter",
+    "sf.features.legal.legal-page.LegalPageLayout",
+    "sf.features.orders.order-card.OrderCard",
+    "sf.features.orders.order-card.OrderShipment",
+    "sf.features.orders.orders-view.OrderList",
+    "sf.features.orders.orders-view.OrdersView",
+    "sf.features.orders.recent-orders-card.RecentOrdersCard",
+    "sf.features.product.product-content.productContent",
+    "sf.features.product.product-gallery.ProductGallery",
+    "sf.features.product.product-presentation.normalizeProductDetails",
+    "sf.features.product.product-server.findCatalogProduct",
+    "sf.features.product.product-server.getCatalogProduct",
+    "sf.features.product.product-server.relatedProducts"
+  ],
+  "prompt_tokens": 490323,
+  "completion_tokens": 108000,
+  "llm_seconds": 682.386,
+  "units": [
+    {
+      "id": "api.catalog.catalog-search.searchTokens",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/api/src/modules/catalog/catalog-search.yaml",
+      "blocked_descendants": 5,
+      "direct_uses": [
+        "api.catalog.catalog-search.normalizeText",
+        "contract.CATALOG_SEARCH_MAX_LENGTH",
+        "api.catalog.catalog-search.MAX_TOKENS"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 5,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 11751,
+      "completion_tokens": 1879,
+      "llm_seconds": 11.339,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a1-s1.md",
+          "sha256": "ae506afcee998f1f33f882ee2365cba2686578c3095fdf4ba8b2de00b72535c8",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ee5e6934ed1c0ae6e5fdedf746deb223fc9f68c3525c02b942862f7a491a3fa1"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a1-s2.md",
+          "sha256": "225e9ef8e1d0bbe8e45ed1eb899ea0958fa6e59f0fbc2b624823823ac07f0925",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "18b238e64de68ce0faa92929484ab32053ae5a0775cbb90dbc8374e28c0b6828"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a1-s3.md",
+          "sha256": "16ac61dda49d52a2c956c47f5b329ae5ad53fd02507b9e4d064460321052b9d9",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "74ea6ecfbc6ac279ea9a2ae01ff78abf3b1df2e709dcd1ad412a9cbda8f67d7b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a2-s1.md",
+          "sha256": "9ca290a86c0a68ef00a313f99a728b2fe0d037ed4137e34792c0114b71692aec",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1e08735d26e10036b1ec04c25dbbb64d0f231434b6e130b4263b614157b48308"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a2-s2.md",
+          "sha256": "9b4213392ce3a6670dfd69b8589a46955b2cc39873363edeb14c548e446986bf",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1e08735d26e10036b1ec04c25dbbb64d0f231434b6e130b4263b614157b48308"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a2-s3.md",
+          "sha256": "f16978717e5656d1a3715b1eec1cedb948616171f98ec13b0bd294f1579920ca",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1e08735d26e10036b1ec04c25dbbb64d0f231434b6e130b4263b614157b48308"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a3-s1.md",
+          "sha256": "88180a36fba086819c5d1417448c5c1786e61d9d195ba52e0c32f3a8a808b80a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1e08735d26e10036b1ec04c25dbbb64d0f231434b6e130b4263b614157b48308"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a3-s2.md",
+          "sha256": "f8fa1e12816f9e52a29ed4369e86ee457a6971730c903d583b25918a4e8b921f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c5c7eecd6f0d9bec1ab1981f8cbeb8187213dd2b61d85fd2ec27b258f97bc03a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.catalog.catalog-search.searchTokens/r1-implement-a3-s3.md",
+          "sha256": "f0846b725681e7249e0d6903cce3a6dff77e1ef1a4951bfe524ec007d5ff6de9",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1e08735d26e10036b1ec04c25dbbb64d0f231434b6e130b4263b614157b48308"
+        }
+      ]
+    },
+    {
+      "id": "api.reviews.review-rules.summarize",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/api/src/modules/reviews/review-rules.yaml",
+      "blocked_descendants": 5,
+      "direct_uses": [
+        "api.reviews.review-rules.RatingBaseline",
+        "api.reviews.review-rules.StarCount",
+        "contract.RatingSummary",
+        "contract.RatingBucket"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at tests": 8,
+        "fail at syntax": 1
+      },
+      "prompt_tokens": 18156,
+      "completion_tokens": 3433,
+      "llm_seconds": 21.094,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a1-s1.md",
+          "sha256": "9abeda7cf1d863d9cd11e96644a3c8605ba1956b32e3d947c67199aef2eebf80",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "15090a7387dbad2c55d50e00c89ef66a69228ff58011d13cdf908c3690c52764"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a1-s2.md",
+          "sha256": "0b09d60232eeb8fd60970ad3995b6fd99b791a99fcca3a13c7dfc03a8c671047",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "2e3753aac49267ee4d519e30062416c663613d6c3d1911a4318d189821773199"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a1-s3.md",
+          "sha256": "e6aea926cbbe6de05f80898a24b418dfc88483beedcbb886a1da59f93ee2a7fa",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "9f608e9c1d69caddff085e7fa46b7a2390aa55bfd1cde44fd4aeab41d77f3612"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a2-s1.md",
+          "sha256": "e7213a1d2b2f18e074f93dfa83812110c6949cfd53dcf56c0f4d78978a79a067",
+          "result": "fail at syntax",
+          "finish_reason": "length",
+          "error_trimmed": false,
+          "reply_sha256": "ff7b26aaf225f279f0567b283941699ffe179b0a2aa39d78d8db7befe5e9dc1b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a2-s2.md",
+          "sha256": "09b8ad05026bc19a3c207b05baac2a203f386d668460c85ead795aebfb7f506c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "533fa7ce69144cc88d7206aa784a22cf322bd26ed67ddf91652c52bfc540a212"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a2-s3.md",
+          "sha256": "6a3bef32858fa283b31b892708d8a92aaf6b2ea7760615c38fc48d297f1965eb",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b614e51d25f1a983282b86e94d4186476a2bb661c6dcdbca5f5d90cc5f8cd8a4"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a3-s1.md",
+          "sha256": "cddd9a85d8b731ea2b8c40f9a798907e4051ee90158605fc8f27ea86dfc78f48",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b614e51d25f1a983282b86e94d4186476a2bb661c6dcdbca5f5d90cc5f8cd8a4"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a3-s2.md",
+          "sha256": "06e6af24f225f355c470ace38468db2241eab4b16d830f04074c810f46ed505f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b614e51d25f1a983282b86e94d4186476a2bb661c6dcdbca5f5d90cc5f8cd8a4"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/api.reviews.review-rules.summarize/r1-implement-a3-s3.md",
+          "sha256": "c57f3acb9094ad29724f790876b2f9cd4c5e0d58399af1f94f16ae3820c7419b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b614e51d25f1a983282b86e94d4186476a2bb661c6dcdbca5f5d90cc5f8cd8a4"
+        }
+      ]
+    },
+    {
+      "id": "sf.components.amazon.product-image.ProductImage",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/components/amazon/product-image.yaml",
+      "blocked_descendants": 64,
+      "direct_uses": [
+        "sf.features.home.catalog-mock.ProductPhoto",
+        "sf.components.amazon.product-glyph.GlyphKind",
+        "sf.components.amazon.product-glyph.ProductGlyph"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 2,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 17910,
+      "completion_tokens": 2766,
+      "llm_seconds": 16.86,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a1-s1.md",
+          "sha256": "744103a9ebdf2554bb8ffec09a5b75fa1aee312525695a9c0ae345ec62ff2a64",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a1-s2.md",
+          "sha256": "27ef05b3e6c43271d463e3bac9678b70970259df0a07c8716492985da9083b3c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a1-s3.md",
+          "sha256": "1cce408cc1ca0e6409859a8f88663133422aa6a0d5f79d2c0e3626f4ef246430",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a2-s1.md",
+          "sha256": "2b69b168b10990abef450632b07a127f8fa2005807ce3e277884a2c80afe60fe",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a2-s2.md",
+          "sha256": "8cfd0c80fc0e3c44dba592c0baeabe33b125d66931b615e45c97e51ec80cb1b6",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a2-s3.md",
+          "sha256": "4d637df28f5d9ee131c3484064a30c23d931996c73ce36310d6664ee2e418b94",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a3-s1.md",
+          "sha256": "766bfe5f4109b1b57e57eca0e78b06e43a761bd14068a303834297546aaa3da5",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a3-s2.md",
+          "sha256": "71698a3e1ecf05e4e935932a081a56a34f1b2257bc84af016dc4da3c6d475fad",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ce225298e6376b4b2a581a829ab38f12f7b2eb529c0ed589e5cb4474d1f221ce"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.components.amazon.product-image.ProductImage/r1-implement-a3-s3.md",
+          "sha256": "64372d583afd8d61f2f20e429c8c2387e02101f2293771e8593e3a2003b1f05d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b72b02aba4484bea83e3e9f1310d5478a210f8f8a3cc7e65b11d9c0756cdebd5"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.account.account-client.accountClient",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/account/account-client.yaml",
+      "blocked_descendants": 9,
+      "direct_uses": [
+        "contract.ErrorCode",
+        "sf.features.account.account-client.AccountRequestError",
+        "contract.isApiErrorBody",
+        "contract.CHECKOUT_ROUTES",
+        "contract.LIST_ROUTES",
+        "contract.AccountAddress",
+        "contract.AddressInput",
+        "contract.UserProfile",
+        "contract.ACCOUNT_ROUTES",
+        "contract.ChangePasswordResponse",
+        "contract.ListSummary",
+        "contract.ListDetails",
+        "contract.ApiErrorBody",
+        "contract.SavedAddress",
+        "contract.ListItemResponse",
+        "contract.CatalogItem"
+      ],
+      "max_output_tokens": 1536,
+      "distinct_exact_replies": 5,
+      "stage_counts": {
+        "fail at tests": 8,
+        "fail at imports": 1
+      },
+      "prompt_tokens": 33825,
+      "completion_tokens": 7948,
+      "llm_seconds": 49.925,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a1-s1.md",
+          "sha256": "bce6122ea7877b218176a9f6a572a41b044ed5d73cfb104a5604d3b2fd26ff14",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "bab12cb1a2cda850721c94045aad8da7a7c2a6d16dba07515293f3d1f906c2a2"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a1-s2.md",
+          "sha256": "c403a54a1b7264650bfa20853dc4240d2c60c40602554469fd3e48789fff6812",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "8dc33dca33a18d0279b9b42cff8cc132480558db4fe91982c57fd14fd12a242e"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a1-s3.md",
+          "sha256": "3a16fd452d1cdf094f06ed0bf709d10eac5acb1844867df3fa9329112a50a835",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "19a3befa48cd964df666dba8f5012087d9eed548701df756d882edf500d1f863"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a2-s1.md",
+          "sha256": "1a2ff15145b0f5a403c39d9ac049d60baa874bea27bde58fafcfa6a732fd3c60",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "19a3befa48cd964df666dba8f5012087d9eed548701df756d882edf500d1f863"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a2-s2.md",
+          "sha256": "f8291a885f6bb966b9f6aef569123be966aaac9efea726b41d6c076ad180f82e",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "a5a414c625cc079d238df3f7aef2d22062d5bdd56eb80fa7afe4890e82a66abe"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a2-s3.md",
+          "sha256": "887d31e6f6e729072016e99c1ee02123af6302c9366fc2ae629771b3b1d95e84",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "19a3befa48cd964df666dba8f5012087d9eed548701df756d882edf500d1f863"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a3-s1.md",
+          "sha256": "e2451cb9643b203635df7090671399f075eb6bdf17d6bfa10f97d5d058be5c3b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "19a3befa48cd964df666dba8f5012087d9eed548701df756d882edf500d1f863"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a3-s2.md",
+          "sha256": "c4a96b02aae79afd9aa094abd0d7ab2a832d93cfa7fa1d62835058bf5f717d43",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "19a3befa48cd964df666dba8f5012087d9eed548701df756d882edf500d1f863"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account.account-client.accountClient/r1-implement-a3-s3.md",
+          "sha256": "e2aa15c9e2416e1c26572578f0be9c329e70c3c1a817792d50a95f20f1c0a3d5",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "9c18b4078ee7fb592ead69cb7afb82baa4282472b55162c2eebd4e06fc3d6601"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.account-issues.account-issues.AccountIssues",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/account-issues/account-issues.yaml",
+      "blocked_descendants": 1,
+      "direct_uses": [
+        "sf.features.account-issues.account-issues-content.IssueText",
+        "sf.features.account-issues.account-issues-content.IssueBlock",
+        "sf.features.account-issues.account-issues-content.ACCOUNT_ISSUES",
+        "sf.features.account-issues.account-issues-content.AccountIssue"
+      ],
+      "max_output_tokens": 1280,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 21219,
+      "completion_tokens": 5988,
+      "llm_seconds": 36.84,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a1-s1.md",
+          "sha256": "528e445f6ad6676508e977dc6be3ef2010768a25914878f02ea53e87ddf48421",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "cd859196bd412c0df766cf3c9c501802767defde0f7f810d9a8f92dabc456083"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a1-s2.md",
+          "sha256": "08dceac9bb63d5d1fd29df2f8c47885788fc8b64fc92b918130efe41379681cd",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "8d26de2a5d2003fa03f500db36993dd640ff4ce609a7e9341e50dd34ab3ce3eb"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a1-s3.md",
+          "sha256": "5f8b2f5df88529cbe57e8ee94754c69edfe0cd5ee38b9fb48fda85941730acbb",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "a509464603b05a4a3732d274c9ff75acde9fa46c2fe9258d1033bc012e38e200"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a2-s1.md",
+          "sha256": "1ec891105c02aef54acd5764d2b2b55b9051255859886e09ef583a9746c4dbf5",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ace64e33f55ff5512eb4469eb7716979df21066b9e972176e3cb923fe37fe25b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a2-s2.md",
+          "sha256": "4bc64b266d6c68215e273ff17509999fd38b7da2607b57202f4e4ebfcb7cfbef",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b6a4a2517238fd536a5c0f63294f77a9363d2bce0f57879d98e9782a45c13a67"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a2-s3.md",
+          "sha256": "40f07f00d6bb87906dc8a3a34383c8be94c8c98a75e97e8afd6b6533bae847f9",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ace64e33f55ff5512eb4469eb7716979df21066b9e972176e3cb923fe37fe25b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a3-s1.md",
+          "sha256": "700e7411b12db086561d68bcc8a00cd87416c5bcc5c4eb3471bdaca8159247fa",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ace64e33f55ff5512eb4469eb7716979df21066b9e972176e3cb923fe37fe25b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a3-s2.md",
+          "sha256": "9bf9b453f4e445e84dc46fb2e5a13d4f9647ca240263d20ca4ca5d7c925e5712",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ace64e33f55ff5512eb4469eb7716979df21066b9e972176e3cb923fe37fe25b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.account-issues.account-issues.AccountIssues/r1-implement-a3-s3.md",
+          "sha256": "dec72f1784ee8ef21281957132883468dcfe924b10025b6a7acf32a847e9a281",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "d6f099ab4d234b905bc018fcf08b766e31afbe313cd10af209cbcb1fa661212c"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.auth.auth-client.authClient",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/auth/auth-client.yaml",
+      "blocked_descendants": 53,
+      "direct_uses": [
+        "sf.features.auth.auth-client.BASE",
+        "sf.features.auth.auth-client.AuthRequestError",
+        "contract.isApiErrorBody",
+        "contract.ApiErrorBody",
+        "contract.IdentifyRequest",
+        "contract.IdentifyResponse",
+        "contract.RegisterRequest",
+        "contract.SessionResponse",
+        "contract.LoginRequest",
+        "contract.ErrorCode",
+        "contract.UserProfile"
+      ],
+      "max_output_tokens": 768,
+      "distinct_exact_replies": 5,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 20688,
+      "completion_tokens": 3068,
+      "llm_seconds": 19.124,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a1-s1.md",
+          "sha256": "3267f81968d8947b96913665edb0556584f1875b400e54b1a8be7a42b395e850",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ef0fd2322e2df82503c8c9475ad1e61dcad39eacc2dd43685a6c9b9e3b5a7de5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a1-s2.md",
+          "sha256": "429e1b223b2a417ba64a24afb0329bb7d803118c01c6a1cac8b388f0c72f0744",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "b4929158a6419735296cdeaf6d8026a2a2c55b7e41711ebf2eb7cffb1964a4da"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a1-s3.md",
+          "sha256": "d8a26264ac6fd3891921acce1350724e5edf1069c5926f349135aacaf01b36e5",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "9b2b80ad04acf3b413c5e35540db87e070b22654ef245a000b5f4f9693684117"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a2-s1.md",
+          "sha256": "73556ab9226459787e168893f81ddda381c1bc904e66e782836e2ec89897b143",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "9b2b80ad04acf3b413c5e35540db87e070b22654ef245a000b5f4f9693684117"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a2-s2.md",
+          "sha256": "0fe24016ff00cc75010c5d684d13b0ef5b108a484634ac4163cbf75449456548",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "9b2b80ad04acf3b413c5e35540db87e070b22654ef245a000b5f4f9693684117"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a2-s3.md",
+          "sha256": "04ce14233c9458d3d341779a22b848ab338a01d217bb5002936e27d004385d9f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "e8fc1a1c6162eef9c08550e71a274a0409e5620374276b17b2f5a20c281670bb"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a3-s1.md",
+          "sha256": "b439414f730104470097340ea7da3457acacd28059c9eea784d68f4a2d12664a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b854eb99c36600f55d7d9c5183127b87da5d4e628b736a2b783d9daef25b70be"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a3-s2.md",
+          "sha256": "1d2469d50df85a6c7934ea7b0d05eba3db17a3497df99cb28fd3822df107d5a4",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b854eb99c36600f55d7d9c5183127b87da5d4e628b736a2b783d9daef25b70be"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.auth.auth-client.authClient/r1-implement-a3-s3.md",
+          "sha256": "0a0acfd59aa6666926e55ab1c5a986b605f8c200f4f522d5916a4f0476cbe725",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "e8fc1a1c6162eef9c08550e71a274a0409e5620374276b17b2f5a20c281670bb"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.browse.browse-model.pageWindow",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/browse/browse-model.yaml",
+      "blocked_descendants": 52,
+      "direct_uses": [],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 4,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 11211,
+      "completion_tokens": 1881,
+      "llm_seconds": 11.298,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a1-s1.md",
+          "sha256": "875f48d2ee761f3cba7291b3aa023c09f8f632ec4a030151beb772215968cac2",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "40727f05dfdd5846cab1856ff7bc79ffe7323917386dd171b95109ee63621de7"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a1-s2.md",
+          "sha256": "f2b76a95aa783bc7327f01c677420740bc502dcc344d7da0fddcb2ef5fc65e9f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "d97720a034feaf61e10a8929163efc2efa5c9601c748cac813e448271267eedd"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a1-s3.md",
+          "sha256": "415afec098edb1343d3bf98a56c1bf6d6071847b5be2ac9401ae5c05bc561983",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e7a9a9660fb9857990ab61061441281a4123c28f423ae9a525d14d0a9404b6c5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a2-s1.md",
+          "sha256": "93695591615a2ff77761bbea779daae8cb7729d74a1c096840502cbae488f5f8",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e7a9a9660fb9857990ab61061441281a4123c28f423ae9a525d14d0a9404b6c5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a2-s2.md",
+          "sha256": "154f10e0b5842a15cc25a1c301c450c858c21ec3aa365463da9fd77c9af40437",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e7a9a9660fb9857990ab61061441281a4123c28f423ae9a525d14d0a9404b6c5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a2-s3.md",
+          "sha256": "1246c5fe1a1133aefbea28a7c3c064c5040d54220982db836a2104aedca8dbf8",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e7a9a9660fb9857990ab61061441281a4123c28f423ae9a525d14d0a9404b6c5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a3-s1.md",
+          "sha256": "680391aa950054b369cd9619a86809e613e20e20c0bf9f040abf21b9286d0c2c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e7a9a9660fb9857990ab61061441281a4123c28f423ae9a525d14d0a9404b6c5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a3-s2.md",
+          "sha256": "c774b4744ec294aa743f53b60a2e74690b91bd9b1c181f994a2225770c3ab2fc",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "d103dc2b7ed70e53c134aaa5fb5e5092a6a291523e120d3a392509460467d56e"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-model.pageWindow/r1-implement-a3-s3.md",
+          "sha256": "1309063809c6217c102f645cbfa23a51ade0c932528b6154009f188dbc803b60",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e7a9a9660fb9857990ab61061441281a4123c28f423ae9a525d14d0a9404b6c5"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.browse.browse-params.parseBrowseParams",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/browse/browse-params.yaml",
+      "blocked_descendants": 3,
+      "direct_uses": [
+        "sf.features.browse.browse-params.SearchParams",
+        "sf.features.browse.browse-params.BrowseParams",
+        "sf.features.browse.browse-params.MAX_PAGE",
+        "contract.CATALOG_SEARCH_MAX_LENGTH",
+        "sf.features.browse.browse-params.brandKey",
+        "sf.features.browse.browse-params.parsePrice",
+        "contract.CATALOG_SORTS",
+        "contract.CatalogSort",
+        "sf.features.browse.browse-params.PriceRange"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 7,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 18825,
+      "completion_tokens": 3552,
+      "llm_seconds": 21.693,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a1-s1.md",
+          "sha256": "3576fdf5db167089ba516cf9345ecc8a2d8ba3bddc705dd8483c4012118658fe",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "3efc581a4f3942f583de7acb913a86891dd5acba284926cff13175edc15c9a01"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a1-s2.md",
+          "sha256": "b6dfed9316c29ce85e27f675398c01f1f48fed4d2d9a0f3e9709ddbf305cc9ca",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "a47705d3d92fe4e173a8b7267fde7dde8ef83cba67d2c72b3e98a57ff9f45db5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a1-s3.md",
+          "sha256": "b2bafe31e99b953c59660bce1df2026e289291a595eabb7f223c967f764fe732",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "1f28ea5676a29a08f69792747d31a940513b2773123aaecb4a53f1c881054512"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a2-s1.md",
+          "sha256": "8238664dfddd04763e3c72a4583752b103d99e094167b6ca102e2bda714c8268",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "11a2f0889fb7a72898a3d4f50e4c8d8edc0407e958b85c4f8566abd59db5121e"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a2-s2.md",
+          "sha256": "78659ec1cb1a0103faf9f26ec98e74cf9d943a7233c47a8806887fac3c4d3f40",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "8297de71c55cad0f658d37740276e2ad6fccb86993ad822471cd96fd3be874dd"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a2-s3.md",
+          "sha256": "aada0a6f22ef896719caa5a5b0bff45db7760e7c410d966db4886772ef61ff84",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "eb02dce3e0122ddd7768910275a1078f2b48070b1a576763824a69724196225a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a3-s1.md",
+          "sha256": "db1368e12b34534ef4b955037eb3852bc1f0cfb0230cf3c5030219074a058392",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "eb02dce3e0122ddd7768910275a1078f2b48070b1a576763824a69724196225a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a3-s2.md",
+          "sha256": "fe6459e473849b36fb92cff6419cb7ae9ef9221b6df3965f3e9557cb7d8a68be",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "eb02dce3e0122ddd7768910275a1078f2b48070b1a576763824a69724196225a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.parseBrowseParams/r1-implement-a3-s3.md",
+          "sha256": "42da9c7b88d3d1bd82cd90fbd0d45503710ba7daf0af58390e61a1c25bd99b4b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "652d918db21ab2283056d54501f4b2867b59e8728c7579ab7002e0a474aaf787"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.browse.browse-params.priceLabel",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/browse/browse-params.yaml",
+      "blocked_descendants": 2,
+      "direct_uses": [
+        "sf.features.browse.browse-params.PriceRange"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at imports": 3,
+        "fail at tests": 6
+      },
+      "prompt_tokens": 10824,
+      "completion_tokens": 1524,
+      "llm_seconds": 9.257,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a1-s1.md",
+          "sha256": "7967c6997f51eb48eba9394ea6ba4be16eb263216d6a4f16317987791ccc1717",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1375baf7820de158f8314f06cb1b663b3212a0da8518fed04ef2a3a3963c800a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a1-s2.md",
+          "sha256": "0794d09cb103f6adb57c02aa7b5f9e4cd2d4121762b423332aaee6f30cc0c775",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "0023e5ded8d816acfd1151287bb26f16f3d14a16c943884154319f7847f15fbf"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a1-s3.md",
+          "sha256": "00b9a40d1d7c7c9aa7bc01309e9ad05270a26da8a49ccd6950cadd85041de21b",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "a1f42940c9bfded3911d2fec05493db8095876995edccb273aa3b40362f77715"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a2-s1.md",
+          "sha256": "b40589e3ba8089d6fbf193c07a9d2718af79dc7f07eafce3f543dca84cbaf1c1",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "8c5ee73af4de4263a52ef60ca73b3f1a4b2f32a96012c28509f8e26272ab3a23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a2-s2.md",
+          "sha256": "43e1a52a05beb12ad983b1dc811ddacc2ae036561934e0e2a021bc9b733eab01",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "cd3cf3440c48a136ea5776ea694e9ef98bc2918e3d31c33a029856a95fed9a96"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a2-s3.md",
+          "sha256": "0e72bfcb9367cdc54fa2b45b713d118c728787510529247d16ae5b63d7ffd0e4",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "23f1cb042fc390aedea6b31fe128f668e2abbee1a36abebc5809942b8c311b47"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a3-s1.md",
+          "sha256": "30fc2e23bc9be8b560eaf428b73723088a3b570c3ce8ae2c9fa8119aba7c9282",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "23f1cb042fc390aedea6b31fe128f668e2abbee1a36abebc5809942b8c311b47"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a3-s2.md",
+          "sha256": "407d68c3d906f8fb7368e4bb0c782a8d5b8d3aea48746e7894444475147a2046",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "23f1cb042fc390aedea6b31fe128f668e2abbee1a36abebc5809942b8c311b47"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.browse.browse-params.priceLabel/r1-implement-a3-s3.md",
+          "sha256": "4be23a1251e15d9aa0f9b9d33ed18c8524ff3f6351b5e096cd54f6efbe431740",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "23f1cb042fc390aedea6b31fe128f668e2abbee1a36abebc5809942b8c311b47"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.cart.cart-client.cartClient",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/cart/cart-client.yaml",
+      "blocked_descendants": 4,
+      "direct_uses": [
+        "contract.CartResponse",
+        "sf.features.cart.cart-client.CartRequestError",
+        "contract.isApiErrorBody",
+        "contract.CART_ROUTES",
+        "contract.AddCartItemRequest",
+        "contract.CartItemResponse",
+        "contract.ApiErrorBody",
+        "contract.CatalogItem",
+        "contract.ErrorCode"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 5,
+      "stage_counts": {
+        "fail at syntax": 2,
+        "fail at tests": 7
+      },
+      "prompt_tokens": 20388,
+      "completion_tokens": 3490,
+      "llm_seconds": 21.56,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a1-s1.md",
+          "sha256": "441f42453c2c8336e35d30d18159012799db8c49611bb283e8eebb291d0cbd2b",
+          "result": "fail at syntax",
+          "finish_reason": "length",
+          "error_trimmed": false,
+          "reply_sha256": "40837063c7409513f3dec74de30ceeb205507452c02132728ba66e628db191a6"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a1-s2.md",
+          "sha256": "d8c81685fe3d5489fb1b2ade750e7dc3a2c224d5abedb8d213f79a6ff453a00d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "2a5d0438ef294afddc569d745c66eeb2905f6a2cb6b6eea3d0b8e6f5f4be0a24"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a1-s3.md",
+          "sha256": "1345144081f5e1858b0fe8a29116ac3b791a45dedf83b51f8cebb4859260c77c",
+          "result": "fail at syntax",
+          "finish_reason": "length",
+          "error_trimmed": false,
+          "reply_sha256": "e995637d595e1e04ec357cc98bbb8ec7cac4902f72b072c3b1b522a01abe8d13"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a2-s1.md",
+          "sha256": "066014605b9ebc211ff65aad788778dec276ec855d2872ae522bf676fde4c20f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "a4a9fd7337e46d5eef6122e10c7375e676cdfd962d7faee3548ceb37abd8ebf6"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a2-s2.md",
+          "sha256": "014f0dbe29d38c290edfc90f7160ab49e139d346a9b6c56c45d507cd3851047c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "a4a9fd7337e46d5eef6122e10c7375e676cdfd962d7faee3548ceb37abd8ebf6"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a2-s3.md",
+          "sha256": "dc1ded7e259ec4bad3dff38f2589117a2c6d37f221ae979c0253c848d95763a8",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "4afeaebc906e8055020afd5c884b3412f3c3e373d7f80bdeb3ade163994e8ed3"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a3-s1.md",
+          "sha256": "0cae402c1a9b42f8cc42a9011e3b38a4d2975190183ab18e2935ee43316cfe3c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "4afeaebc906e8055020afd5c884b3412f3c3e373d7f80bdeb3ade163994e8ed3"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a3-s2.md",
+          "sha256": "d25271e26896c83cf8ef8fedbf6fb798e144cd02ec71b350b67aabcaf904ada4",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "4afeaebc906e8055020afd5c884b3412f3c3e373d7f80bdeb3ade163994e8ed3"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.cart.cart-client.cartClient/r1-implement-a3-s3.md",
+          "sha256": "bfe45e0ec366dc601d7a5745c5b3b1a98809b8261c9b9053ab37ecfdcca67838",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "4afeaebc906e8055020afd5c884b3412f3c3e373d7f80bdeb3ade163994e8ed3"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.checkout.card-number.formatCardNumber",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/checkout/card-number.yaml",
+      "blocked_descendants": 5,
+      "direct_uses": [
+        "sf.features.checkout.card-number.cardDigits",
+        "sf.features.checkout.card-number.detectCardBrand",
+        "contract.CardBrand"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 4,
+      "stage_counts": {
+        "fail at tests": 8,
+        "fail at signature": 1
+      },
+      "prompt_tokens": 12456,
+      "completion_tokens": 1120,
+      "llm_seconds": 6.864,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a1-s1.md",
+          "sha256": "a47911e144ab60ad95a2176b85d3e33e64bc446e57420e2eaebc8fd0fae5500d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "911c4bb951efae5330de2ad8754d7c3585a925f03749b61a29ee2caa0ea6f108"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a1-s2.md",
+          "sha256": "e7a7c1812ad84ebf6097b85c393461004ded2356c509b976debdf15237a37d07",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "6c5391cb98f7069e78255fb5e738577105166235817c6448ad2d16fd970f906a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a1-s3.md",
+          "sha256": "69053c8cd9bf8966eb9fdb1e714b6a9aaab5f5bb9e897fe061c780ed18282cf8",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4f774501789dcbdea651fd4ce7f4ee6542da3f70cff178ea6b8a94325d806d54"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a2-s1.md",
+          "sha256": "209868c70e98c877cd743e2823a1724faa5d89a2e85ba7165817b454c0547653",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4f774501789dcbdea651fd4ce7f4ee6542da3f70cff178ea6b8a94325d806d54"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a2-s2.md",
+          "sha256": "8153d2cdf83c382fc0687284d9b802af143077288927dfaac56c24b68483d571",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4f774501789dcbdea651fd4ce7f4ee6542da3f70cff178ea6b8a94325d806d54"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a2-s3.md",
+          "sha256": "ec2280a0833aa7123b8acc9a13a8c0600bd6dd972c1a57c601c505de8f98fa64",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4f774501789dcbdea651fd4ce7f4ee6542da3f70cff178ea6b8a94325d806d54"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a3-s1.md",
+          "sha256": "da660dab1955ef167a13033479a5a04fa1017f9bbaa4bdcb05fd72cea23b38f6",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4f774501789dcbdea651fd4ce7f4ee6542da3f70cff178ea6b8a94325d806d54"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a3-s2.md",
+          "sha256": "5d14f8f262b532c8f143e18474ba4ecb3c2138348261004e07a99eca8572775c",
+          "result": "fail at signature",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "9bcb77bf1e7e9fc5bfedfad536cbbaac953a24b36dfa198e6bb008ffd1284469"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.card-number.formatCardNumber/r1-implement-a3-s3.md",
+          "sha256": "a8f2732f738e1f61d840a270eb66be661825d7e6d0d3f46ece83aaf0b4094eaa",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4f774501789dcbdea651fd4ce7f4ee6542da3f70cff178ea6b8a94325d806d54"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.checkout.checkout-client.checkoutClient",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/checkout/checkout-client.yaml",
+      "blocked_descendants": 8,
+      "direct_uses": [
+        "sf.features.checkout.checkout-client.CheckoutError",
+        "contract.isApiErrorBody",
+        "contract.SavedAddress",
+        "contract.CHECKOUT_ROUTES",
+        "contract.AddressInput",
+        "contract.SavedPaymentCard",
+        "contract.PaymentCardInput",
+        "contract.SimulatedPayment",
+        "contract.CheckoutQuote",
+        "contract.PlaceOrderRequest",
+        "contract.OrderResponse",
+        "contract.ApiErrorBody",
+        "contract.CardBrand",
+        "contract.CartResponse",
+        "contract.InstallmentOption",
+        "contract.OrderPaymentCard",
+        "contract.OrderLineResponse",
+        "contract.ErrorCode",
+        "contract.CartItemResponse",
+        "contract.CatalogItem"
+      ],
+      "max_output_tokens": 1024,
+      "distinct_exact_replies": 3,
+      "stage_counts": {
+        "fail at imports": 1,
+        "fail at tests": 8
+      },
+      "prompt_tokens": 31464,
+      "completion_tokens": 4374,
+      "llm_seconds": 27.3,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a1-s1.md",
+          "sha256": "a978d3203d0baf8d83551a842fed6a7f84ab09f342ab57b4e5e4abd63a1495fb",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "834ea8b93684ac7a0fc97d31880c79a2d9e366608b242e95e7d72a72998f7a95"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a1-s2.md",
+          "sha256": "54ac342f19c49b18c6138aedf8a8e8331a38b068fc967a818d1eb018b2389078",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "a566787bda81ee2f9545f902fa5d46fe1226db3c887892d3860712a95bf3a3fd"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a1-s3.md",
+          "sha256": "c14f9e50b1b77b46910dbea33d615903e6d2855b8809a9f8047b60feadaadcae",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a2-s1.md",
+          "sha256": "57ad7e4f536a22fdc4249becbe94625d62ff755e3fd82736ceedb5e2108af6ee",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a2-s2.md",
+          "sha256": "45da4b209dbe08beb51932bb04b6df6504c4dd72e12087d5ad91334e32566b6d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a2-s3.md",
+          "sha256": "f98a8197cf1d899dc4c718655c20d6b55c69cd91b2c7e767d9e5937293a6d98c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a3-s1.md",
+          "sha256": "a53870d98d34a5e082807da0a3d38daef7ee72371a3a33dfd49de58fc05769df",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a3-s2.md",
+          "sha256": "be7d135fd53e31d1565e6d21bc3b8220d0a7e7e2eff5530852a6e33ba04caa35",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.checkout.checkout-client.checkoutClient/r1-implement-a3-s3.md",
+          "sha256": "dd54141f89386a544d378433235bc9f2552b4037d67ab7b529ce399b197efd58",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "f2af775324bbaf9fbc552b40d85a00a0591fd33074df793fe3deb659978ed672"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.corporate.corporate-body.CorporateBody",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/corporate/corporate-body.yaml",
+      "blocked_descendants": 27,
+      "direct_uses": [
+        "sf.features.corporate.corporate-types.CorporatePage",
+        "sf.features.corporate.corporate-body.CorporateSectionBar",
+        "sf.features.corporate.corporate-body.Actions",
+        "sf.features.corporate.corporate-icons.HeroArt",
+        "sf.features.corporate.corporate-types.CorporateBlock",
+        "sf.features.corporate.corporate-body.BlockOf",
+        "sf.features.corporate.corporate-body.TextLink",
+        "sf.features.corporate.corporate-icons.CorpIcon",
+        "sf.features.corporate.corporate-routes.CorporatePageKey",
+        "sf.features.corporate.corporate-routes.CorporateGroupId",
+        "sf.features.corporate.corporate-icons.IconName",
+        "sf.features.corporate.corporate-types.CorporateHeroTone",
+        "sf.features.corporate.corporate-types.CorporateAction",
+        "sf.features.corporate.corporate-types.BlockBase",
+        "sf.features.corporate.corporate-types.CorporateCard",
+        "sf.features.corporate.corporate-types.CorporateStep",
+        "sf.features.corporate.corporate-types.CorporateFaqItem"
+      ],
+      "max_output_tokens": 3584,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at syntax": 2,
+        "fail at tests": 7
+      },
+      "prompt_tokens": 43032,
+      "completion_tokens": 16797,
+      "llm_seconds": 106.678,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a1-s1.md",
+          "sha256": "99c4493c8336a685ef64a3662ad61c0dfe1af9c699f5ddecadef10ff74e3d967",
+          "result": "fail at syntax",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "85f7a555cff0b9d742199ec8ab413444e7909a795aa7a8a6a7642c5a3e379edc"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a1-s2.md",
+          "sha256": "6f46f1748d9e7a804994d5912c7543b494cb660d25a8d0cd9fd7a4bf91195c03",
+          "result": "fail at syntax",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "57600616b905a82496b8d172ee657210bd69b9d42249d5c0aaa2fbc021a9fb79"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a1-s3.md",
+          "sha256": "7f2534aa6f888104f3c5d920c1f5be810e3b6197d06ace8573b6d9ec12b89295",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "ecc3ed6b149cbf10d402c965e07eb47e2285121c1158a4503b2f4a7aecccf760"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a2-s1.md",
+          "sha256": "d4d6a65e50a44a5a6b7347bc14dfe69a750a6e3fcf54f4ab240b3002d1a3ecbb",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "868d2d769a07becb44e4e693b471fff0320ae66adf39772e147e54b9d772c229"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a2-s2.md",
+          "sha256": "5e465b609c4a56a90a0bf6952c76ac2c49cae4f228860028e15f26d67dd1685c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "813b2b4cd97cb5c1e8a344db25be3f5155d34311e66e2f74c484d51b7eb94067"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a2-s3.md",
+          "sha256": "73c6bd7d5909bbeda41dd8635c64b1c33a4b675213a5ee5ba473d5c786c8ef51",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "e45febff24e08790c3f112b035ad4d70926914371712f3b5193477201e4a9c91"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a3-s1.md",
+          "sha256": "c7af0d68b05c7ce1a34a7cd93e71eaff218432fb74a75ea791b70a20ff2b9c2e",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "868d2d769a07becb44e4e693b471fff0320ae66adf39772e147e54b9d772c229"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a3-s2.md",
+          "sha256": "e327cf35977ac8171b17dba8666270901304331beac60a3ce51614ba3f4a6bab",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "868d2d769a07becb44e4e693b471fff0320ae66adf39772e147e54b9d772c229"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.corporate.corporate-body.CorporateBody/r1-implement-a3-s3.md",
+          "sha256": "1b782b67538de3f42a09dfc6551e02fb6efd47ae3ed8a19513856fb5743253cd",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "868d2d769a07becb44e4e693b471fff0320ae66adf39772e147e54b9d772c229"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.customer-pages.customer-article.CustomerArticle",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/customer-pages/customer-article.yaml",
+      "blocked_descendants": 8,
+      "direct_uses": [
+        "sf.features.customer-pages.customer-page-content.CustomerPage",
+        "sf.features.customer-pages.customer-blocks.SlotContent",
+        "sf.features.customer-pages.customer-icons.CustomerIcon",
+        "sf.features.customer-pages.customer-blocks.Rich",
+        "sf.features.customer-pages.customer-blocks.Block",
+        "sf.features.customer-pages.customer-page-content.CUSTOMER_PAGES",
+        "sf.features.customer-pages.customer-article.GROUPS",
+        "sf.features.customer-pages.customer-page-content.GROUP_LABELS",
+        "sf.features.customer-pages.customer-page-content.CUSTOMER_PAGE_ORDER",
+        "sf.features.customer-pages.customer-page-content.CustomerPageKey",
+        "sf.features.customer-pages.customer-page-content.PageIcon",
+        "sf.features.customer-pages.customer-page-content.RichText",
+        "sf.features.customer-pages.customer-page-content.ContentSection",
+        "sf.features.customer-pages.customer-page-content.ContentBlock"
+      ],
+      "max_output_tokens": 2304,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 34521,
+      "completion_tokens": 10369,
+      "llm_seconds": 65.28,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a1-s1.md",
+          "sha256": "ca89561a9658f92703a17551cf983e2c88b61b35358b89d67890d47f7bb2d428",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "e12df711dead7a4fa8020203565e84241b21af461ab324bc074f76cfb2a77456"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a1-s2.md",
+          "sha256": "151927e9cbd611871862b2e558c0c9b188460ebce57f9439e1f045f50e67da5e",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "16631c16a4040e51929e7b10c546e727b8022bca855345ef4619f518b70f3e6e"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a1-s3.md",
+          "sha256": "69e00ec05294ef4a89043a93793684469311342a6f0cbff5a3452eca2e35fc98",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "83b10dfa1176e9fc2ad4a9aa2470496330a9dcfe3e656a18df0956dbced3677a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a2-s1.md",
+          "sha256": "2b12118d293d7cb3bc6b247d73ccf7781eb1b2ae24c0a856d073bb47f392eb8d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "9bcee46136f6016b2fdfce0cc4ebf82b43b734cf2815a71f319b4211f004f823"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a2-s2.md",
+          "sha256": "126a6ceebd1be75516f639b9d2989b4bc7a015223bc8a60b9263d7da33f4786a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "83b10dfa1176e9fc2ad4a9aa2470496330a9dcfe3e656a18df0956dbced3677a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a2-s3.md",
+          "sha256": "cc77cd3ed7b1ab10d672a29cc3b8c2fd9bc37e1d4ece85f5e6a10084a8de946b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "d57fa015f938b826c90284b9c42f22832da1a59f14783a379513f1ccf9ff57b0"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a3-s1.md",
+          "sha256": "12e8c0f687d624257ec624d254753d272fe95b9fe4ad370976300f97ba870dd2",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "d57fa015f938b826c90284b9c42f22832da1a59f14783a379513f1ccf9ff57b0"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a3-s2.md",
+          "sha256": "dba38b5be5990f1e352843f22447eb78dd0e2b6491a17567c9164c8748a9b5df",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "0531481baa23f7a71a3c56a8b395eee6887cf04928c7b622d949e4898a197f79"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.customer-article.CustomerArticle/r1-implement-a3-s3.md",
+          "sha256": "4bfd834b2c752e94c9f45059fbef6e2cc88fdb6668b7f669290b19e599570d3a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "d57fa015f938b826c90284b9c42f22832da1a59f14783a379513f1ccf9ff57b0"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.customer-pages.payment-transactions.PaymentTransactions",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/customer-pages/payment-transactions.yaml",
+      "blocked_descendants": 1,
+      "direct_uses": [
+        "contract.OrderResponse",
+        "sf.features.customer-pages.payment-transactions.LOGIN_HREF",
+        "sf.features.customer-pages.payment-transactions.TRANSACTIONS_LIMIT",
+        "sf.features.orders.order-presentation.formatOrderDate",
+        "sf.features.orders.order-presentation.paymentLabel",
+        "sf.features.cart.money.formatCartMoney",
+        "contract.AddressInput",
+        "contract.SimulatedPayment",
+        "contract.OrderPaymentCard",
+        "contract.OrderLineResponse",
+        "contract.CardBrand"
+      ],
+      "max_output_tokens": 1024,
+      "distinct_exact_replies": 8,
+      "stage_counts": {
+        "fail at tests": 8,
+        "fail at syntax": 1
+      },
+      "prompt_tokens": 23898,
+      "completion_tokens": 5463,
+      "llm_seconds": 33.987,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a1-s1.md",
+          "sha256": "6b66441223ce9d197a3a679a98bb756c87afbf50b0d07871737dda7f63d18045",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "39a8137035f8a7045d06ee3f1f8ca731c81cb2f4481e308456b7bad418c894cb"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a1-s2.md",
+          "sha256": "168e73d1cdfe6bb29767fe93349ff513f3c68e0c204d659cad733dd883b35880",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "fd3ac4d5a08dd7ca24098a8d4fbed907a40069fb56e5fff3e622144455ed3797"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a1-s3.md",
+          "sha256": "7709ddee87420a64e93eb11993bb1870f8381996eda4f2bd0e4c1208e86acc79",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "db7a726696f3d6e7671453196d89ee83d39b031a17cf03b67e17d3e53a742a61"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a2-s1.md",
+          "sha256": "b69faf70434907273f903c3e0d0f97a3d54afad51b3d3e313c952c29a92cec4b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1f4343f0f4ba2aabf2d53423ac4ec8da50a530ba11ffc9903ab650723cccb3b0"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a2-s2.md",
+          "sha256": "49121572fd26375038d79ce7761b908133b616f38e19b09bb38d9444ccaa5ccd",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1f4343f0f4ba2aabf2d53423ac4ec8da50a530ba11ffc9903ab650723cccb3b0"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a2-s3.md",
+          "sha256": "5b3f1beb44fa19d07b02690b1f98ee1305dfd7ffcd613f9de2cf1bfde78581bb",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "3dd4b77a4135badbd442b3b1e2dc5d4a00af5b8e65546d3faabb97763a5f355e"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a3-s1.md",
+          "sha256": "0473a816cc09fc5224a7479eada17fcc22205718a4a6c311f4cf74ccb9fbc6e9",
+          "result": "fail at syntax",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "48878285c9be458f4c00f186a0cfd0f5e539475190e9ee93d2c35674968b2470"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a3-s2.md",
+          "sha256": "4bfe073044776881ff4d2d11be692c6c7a9809d4b0578c58a8d5b5e3d44b3f08",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4572beffa9c28f9ba9b309556c560440352f51b9d1a9e17f11e5eebfd0831aa6"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.customer-pages.payment-transactions.PaymentTransactions/r1-implement-a3-s3.md",
+          "sha256": "c060a1619b40330f8574107a50a4e11cc095a709a6fc6f88b92883a1192be599",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "478811beebfe31b3fac8a2f73558ddc354fd2463c7987afe79ae867db88a5a30"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.home.catalog-mock.DEALS_OF_THE_DAY",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/home/catalog-mock.yaml",
+      "blocked_descendants": 3,
+      "direct_uses": [
+        "sf.features.home.catalog-mock.varied",
+        "sf.features.home.catalog-mock.PRODUCTS",
+        "sf.features.home.catalog-mock.discountPercent",
+        "sf.features.home.catalog-mock.Product",
+        "sf.features.home.catalog-mock.ProductPhoto",
+        "sf.components.amazon.product-glyph.GlyphKind"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 13365,
+      "completion_tokens": 461,
+      "llm_seconds": 3.032,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a1-s1.md",
+          "sha256": "a9326ab0aef0cb4e572adacb2eb721589d4dd9acade6a8cc3510ea84d4d946be",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "461711cd7c8166ed75f7f85f5c8e3652b0cd49ae8d94d304d4c1f158f3d21815"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a1-s2.md",
+          "sha256": "eb3be5d86337fd1f6c8628dbfcfd280d97f5884ca081f2d9f71e5219b21d7253",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "a1a44f37f07364c441e17a23ed783be785076f449b62193ec5a90b5fd52c4b51"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a1-s3.md",
+          "sha256": "6da0226c4421214b09c72e652bdc272d422fdd243afd1251a613689fa52d9fb7",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "d3c70103e4ec8925165442f2d2998894377d558f9a83dfe859bd5915789e18c5"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a2-s1.md",
+          "sha256": "10541a1ff1ee24850a58e7151bf7e3db64a980bcc3947df25a74aa14a3f39653",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4a092a2721cd426618575f85518a1737cb48121e6fd247a16be6ccef75d83665"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a2-s2.md",
+          "sha256": "896eb391c0e63139774aed32d047845a1a52d0f775d5e87a035bd8e9f76193a6",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "461711cd7c8166ed75f7f85f5c8e3652b0cd49ae8d94d304d4c1f158f3d21815"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a2-s3.md",
+          "sha256": "d819e24e70136408ec94b340387382849247490def50147f04c765a94302d637",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "1e2ca4d2a06c60129041e4b976201b55afc8adcec7d706fb5cae7d63d7ae3cd0"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a3-s1.md",
+          "sha256": "74a94916f5f71215c15731e9da9f59880d9ef8723258ba01310e8942fd970d23",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "461711cd7c8166ed75f7f85f5c8e3652b0cd49ae8d94d304d4c1f158f3d21815"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a3-s2.md",
+          "sha256": "1dc9fb6e8c9d9306afeae422b177dd15a5deb613b62d8faa40c2a160421ca25a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "816ee2df9c7a2078b13a5a2ed3fff5f8468447b896050be6bece0b1ec77f78e6"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.home.catalog-mock.DEALS_OF_THE_DAY/r1-implement-a3-s3.md",
+          "sha256": "f4e9f34d18a76db25e2a7b65ad6b2dcecc4eda7c2441b05a96373c5a9e04d9b4",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "461711cd7c8166ed75f7f85f5c8e3652b0cd49ae8d94d304d4c1f158f3d21815"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.orders.order-presentation.orderYear",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/orders/order-presentation.yaml",
+      "blocked_descendants": 4,
+      "direct_uses": [
+        "sf.features.orders.order-presentation.yearOnly"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at tests": 3,
+        "fail at imports": 6
+      },
+      "prompt_tokens": 10632,
+      "completion_tokens": 655,
+      "llm_seconds": 4.109,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a1-s1.md",
+          "sha256": "72aeaab9d19b3999cfc70c11b87bafe987b374ba71fa8860dd97a83031aaef13",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "9c9ae01ab8403e463b9e411bf48fc2bfb643f8d0ac662100b0270628d3caf075"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a1-s2.md",
+          "sha256": "19188347b43bf05b301e6c13b0193e3ccb9091c66c869042889eb173b83811f8",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "9c9ae01ab8403e463b9e411bf48fc2bfb643f8d0ac662100b0270628d3caf075"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a1-s3.md",
+          "sha256": "b5626ce5c34ef31e69daf070a47f031ff58cededfc5c9f0f5f3630aa333e55d5",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "9c9ae01ab8403e463b9e411bf48fc2bfb643f8d0ac662100b0270628d3caf075"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a2-s1.md",
+          "sha256": "9194e9dd40712366d7c4f4813b27799f26c4fe76a85b949106aaa3d37925c3e7",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4b292d88f90bdc34be239cfe221618f81d176cf3747880b6ab3b58962a34288a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a2-s2.md",
+          "sha256": "5dfcbec4641f792b78a7155ccae93f3ed429cd107ce0a329ae281b29f0a0c54a",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "31af4c2e93441770bb12e684aab8343d3edd3c62236ca46cdb62c30b1d3165f7"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a2-s3.md",
+          "sha256": "322e82c1e67d3f653a7345905882ed911ac38a3be7fc0b131eeef4e711886c3d",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "386018e933d971e8b1c2b3f1400d228afedcc94c22f8cb22f12fd7292fced52a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a3-s1.md",
+          "sha256": "03198423318c4cd1ba90a1848bd4d090f869e16ee33df468274cc29d20fa3346",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "83ea5a4abf9d594b76e3ed7731078e810cd3cf3ec8e2abd1ac376614e7112157"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a3-s2.md",
+          "sha256": "17558b92f8af1d82258e35dc5026178eb6ac1fcc9092acbc27ec5dfa0b226cce",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "6f117103dd0ddf9d37ac4964169930b2b7472fb97e9b2e5258badea250cbec0a"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.orders.order-presentation.orderYear/r1-implement-a3-s3.md",
+          "sha256": "2c8631e2eb7f37e903f59c0777ac794f5efbe7007e23dfbdfbfaae4ca0ec7ccd",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "83ea5a4abf9d594b76e3ed7731078e810cd3cf3ec8e2abd1ac376614e7112157"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.product.product-presentation.productPresentation",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/product/product-presentation.yaml",
+      "blocked_descendants": 20,
+      "direct_uses": [
+        "contract.CatalogItem",
+        "sf.components.amazon.product-glyph.GlyphKind"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 4,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 14739,
+      "completion_tokens": 1529,
+      "llm_seconds": 9.373,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a1-s1.md",
+          "sha256": "27ac0fdfad7292a7daf6923e1b9ec9333f1bce834b93df55aeb4cb29a3cbaf4a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "7b9dabf5c21c7ebc70987e0ba7130a3c144d32a0b64dbb14bc16396a2105e9c2"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a1-s2.md",
+          "sha256": "0e7aceac9f6a0de7de7cef5076b6a4cc80a4fc42710a057a97d4c47b1382b8eb",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "602f7c9fe3de210bed0df61e1c11c337d72d8736f21b041e7b8a86107876245e"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a1-s3.md",
+          "sha256": "e0f75000b0c3390542d63fe2bc5dce9f0b060d9d6194d613322129f376f4a2c4",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ba0fd90687333387d06be75d472f4eb72d0f6674e2dc6517c2b16bf39ebd4f23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a2-s1.md",
+          "sha256": "cf808c14a23858f2864ba521c53ab41312e09b63982386622be573d4f40e5891",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ba0fd90687333387d06be75d472f4eb72d0f6674e2dc6517c2b16bf39ebd4f23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a2-s2.md",
+          "sha256": "28b24dcc4fcd3a66d912524af50f46d3cac849aa4006b172af40d7e77bcf2ab1",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ba0fd90687333387d06be75d472f4eb72d0f6674e2dc6517c2b16bf39ebd4f23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a2-s3.md",
+          "sha256": "a7a91b63d07db805717bd37ff919de9fa3ca4d68b0e40865b685db5f593df7dc",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ba0fd90687333387d06be75d472f4eb72d0f6674e2dc6517c2b16bf39ebd4f23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a3-s1.md",
+          "sha256": "788b8d2934269155d9f362dedc88530de69e4d3fd7cc2a6b953a3184f9066e20",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ba0fd90687333387d06be75d472f4eb72d0f6674e2dc6517c2b16bf39ebd4f23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a3-s2.md",
+          "sha256": "6a990be59a043e017cf08f1eb44cd1144604544bb1449c597c22ce72761472eb",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "ba0fd90687333387d06be75d472f4eb72d0f6674e2dc6517c2b16bf39ebd4f23"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-presentation.productPresentation/r1-implement-a3-s3.md",
+          "sha256": "5ff534557c52dedd7f61eaa5afe466fa6596d9a0122e5e47090e8282ed834643",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "546797cfa9966ad23b1d489b3715bd2a97c09c1911f9c71f81565d2b1b2a302b"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.product.product-rules.variantDimensions",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/product/product-rules.yaml",
+      "blocked_descendants": 1,
+      "direct_uses": [
+        "sf.features.product.product-rules.VariantMember",
+        "sf.features.product.product-rules.VariantDimension",
+        "contract.CatalogItem",
+        "sf.features.home.catalog-mock.ProductPhoto",
+        "sf.features.product.product-rules.VariantChoice"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 15369,
+      "completion_tokens": 2105,
+      "llm_seconds": 12.95,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a1-s1.md",
+          "sha256": "75a505d3fac54c87243ee2ef11bae8852ec1077e6b53b89a0a55d8d26468776c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "0597fcad52d017a29546fa3a505b0464b2a017c6e76e48a01b20bed8b219fe90"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a1-s2.md",
+          "sha256": "70956f5cb3c2822fc5ff6e79218f6d4a9d80282deedf852d55c54f048afa2110",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "fe9782d73e234cfdb68a1779a2cc07916477935a510565cfa9ed89502dc82d07"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a1-s3.md",
+          "sha256": "2bf0bac42636a1337986281b9f03b206c5ec89d33070376f15f95c91349d28fd",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "abfd3acececbaf8d7f7895a95f32901f0df1ab2f5bf49f954b38f7a7a25e4908"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a2-s1.md",
+          "sha256": "1e1b3c6fe20b3531a6a084cc6e95495f36af7d884d5a0d08da1e54509d421f80",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "8f0806cabe7f3b11c170b27b0a9778117429724a15017a8ca9092e73f53875ab"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a2-s2.md",
+          "sha256": "36037f7389929fee7791879396eac8fe0a8222ba5b9314e66453f92e38e04fab",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "2f2b5b8bf20224574830235233dd5610c231f2af45d173007b517c0e963f0b95"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a2-s3.md",
+          "sha256": "ac6c175d157f1f80879cf5e0a5816a6d7519301c61efdf6e900f29ff07a1203b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "3b5b550441424143459a9c5d0644cea2226cee4c9edfface80e93420ee2ce654"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a3-s1.md",
+          "sha256": "4635d0d3d13667e754622c7ac0e576e5e57f208f1c12e8f6eda1e243719de39d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "3b5b550441424143459a9c5d0644cea2226cee4c9edfface80e93420ee2ce654"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a3-s2.md",
+          "sha256": "846c1d51753b229834f52612419e4a3b9bf0cc1d7cae2317266168cd34a76c6e",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "3b5b550441424143459a9c5d0644cea2226cee4c9edfface80e93420ee2ce654"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.variantDimensions/r1-implement-a3-s3.md",
+          "sha256": "ea87e5884799f0afc45c123ecbf1019c7569995c265c74bdd412e115c725b40f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "3b5b550441424143459a9c5d0644cea2226cee4c9edfface80e93420ee2ce654"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.product.product-rules.formatPurchaseDate",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/product/product-rules.yaml",
+      "blocked_descendants": 5,
+      "direct_uses": [
+        "sf.features.product.product-rules.monthDate"
+      ],
+      "max_output_tokens": 512,
+      "distinct_exact_replies": 4,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 13869,
+      "completion_tokens": 957,
+      "llm_seconds": 6.027,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a1-s1.md",
+          "sha256": "255d37b4ca014c2ed97fcfc0995d6f192edb66d2d43b47f351de212b497cbec1",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "741b02ccc826ddc7f2281a86939fdc98d03a147c0477b46e7821d5b956208467"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a1-s2.md",
+          "sha256": "cbaf22a284bb300afd2343992693f747bfaec8421d5d0e7b9105552c6bb0749c",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "2d4e5aba93112c53788a0b025af8952a81bd43fc08f41148f487c9386fdf8024"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a1-s3.md",
+          "sha256": "a6f9d42ae18051b46d77ffc234a4531ea31b21b2378a6976a0a61ca971a29d5a",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "30b7af29dbc9e906e2d45a4979f65d6d41a70cc1c4da115961d6401194af3ef7"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a2-s1.md",
+          "sha256": "b6e8752a9abc3c8737de03ff0d859f007aec1ff23edec2f069c7cd3991270e77",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "2d6d6f4c8aedacc3d0c683b2b97aa36b0b5a0e5ed08fe9b110eac662d264a2ad"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a2-s2.md",
+          "sha256": "952ff4ef853c12324817a85e1bae730f866cd0d9ea57fffd10c72a3d54fe083d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "2d6d6f4c8aedacc3d0c683b2b97aa36b0b5a0e5ed08fe9b110eac662d264a2ad"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a2-s3.md",
+          "sha256": "1f546e3f12edb2a3f8fa6f3edfa06b2db107269a5caaf12e11b65f711c66f088",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "30b7af29dbc9e906e2d45a4979f65d6d41a70cc1c4da115961d6401194af3ef7"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a3-s1.md",
+          "sha256": "2b81964ddc541df2410b6ee7c0c75813b1c9dbc07df77a9d32605a1548cedee9",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "30b7af29dbc9e906e2d45a4979f65d6d41a70cc1c4da115961d6401194af3ef7"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a3-s2.md",
+          "sha256": "782975bcf2c97aed6ca9848ebd55513d7bec3f060a32477c35e15e0b75b38114",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "30b7af29dbc9e906e2d45a4979f65d6d41a70cc1c4da115961d6401194af3ef7"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.product-rules.formatPurchaseDate/r1-implement-a3-s3.md",
+          "sha256": "6f8944cfa9f2e4ee87244fbafdd6e6f581ada554ef40ac63bc5456d4ef0a76f7",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "30b7af29dbc9e906e2d45a4979f65d6d41a70cc1c4da115961d6401194af3ef7"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.product.related-products.rankRelated",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/product/related-products.yaml",
+      "blocked_descendants": 2,
+      "direct_uses": [
+        "sf.features.product.related-products.RelatedFacts",
+        "sf.features.product.related-products.RelatedCandidate",
+        "sf.features.product.related-products.PRICE_RANGE",
+        "contract.CatalogItem"
+      ],
+      "max_output_tokens": 1024,
+      "distinct_exact_replies": 4,
+      "stage_counts": {
+        "fail at tests": 9
+      },
+      "prompt_tokens": 18408,
+      "completion_tokens": 4150,
+      "llm_seconds": 25.279,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a1-s1.md",
+          "sha256": "870d5320e480f200896802b221d999ba93e77ab4aade0e84b577f95168785263",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "0db4fc7a1a20f1bcf4d88a9b7c1af2517a804974efbd8cc2fbfd75eea39106fc"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a1-s2.md",
+          "sha256": "7f1fd73ee22589513afb4fb3d16e0c60567ac69accc62a7fa73449426e62e348",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "e9887936f77bbfd5ce4ffba0cb6644292dd442d2f1d2338d03e9c48eed567457"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a1-s3.md",
+          "sha256": "ed2881b9267d84e6727f531d1e36bd52614b25e70d374b80066c1aa6136ad9cd",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c2a11a0d964145789327bf29ee9a258871790703d289a357043476c6f52ffa34"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a2-s1.md",
+          "sha256": "a639f71023edc46c5b6508c3a05173ac7b83693c7a4e4a185abecf86aaa77498",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c2a11a0d964145789327bf29ee9a258871790703d289a357043476c6f52ffa34"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a2-s2.md",
+          "sha256": "3e668f1c54bebdeb425af6435f661c177522456b6103f84c6e2565259836db00",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c2a11a0d964145789327bf29ee9a258871790703d289a357043476c6f52ffa34"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a2-s3.md",
+          "sha256": "f80e2a8a1ec451b59b8ca649b18741c3f8d60a1f226ed137c8a1339e4a468d0e",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c2a11a0d964145789327bf29ee9a258871790703d289a357043476c6f52ffa34"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a3-s1.md",
+          "sha256": "005beb45ddccbe10048b2ae32fb09caa8b78a8a49d251ae5d9be53c1bb26301f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c2a11a0d964145789327bf29ee9a258871790703d289a357043476c6f52ffa34"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a3-s2.md",
+          "sha256": "d37765553c6591df17cc1e11687ad26f9f3a1e8df56246c21667b99390a6a94f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "f7d020e74fe237d4463e1299e6c2c3112edd900204f7804a5c2c2a8208ba58aa"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.related-products.rankRelated/r1-implement-a3-s3.md",
+          "sha256": "9885353bbcc1a9db01e2e1a6e2fb2e78103f3ea8fc6fa43122bb8598c9905557",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "c2a11a0d964145789327bf29ee9a258871790703d289a357043476c6f52ffa34"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.product.reviews.product-reviews.productReviews",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/product/reviews/product-reviews.yaml",
+      "blocked_descendants": 1,
+      "direct_uses": [
+        "sf.features.product.reviews.product-reviews.apiBase",
+        "contract.RatingSummary",
+        "sf.features.product.reviews.product-reviews.ProductReviews-type",
+        "sf.features.product.reviews.product-reviews.ReviewQuery",
+        "sf.features.product.reviews.product-reviews.REVIEWS_PAGE_SIZE",
+        "contract.ReviewPage",
+        "contract.ReviewViewerState",
+        "contract.ReviewResponse",
+        "sf.features.product.reviews.product-reviews.CustomerReview",
+        "sf.features.product.reviews.product-reviews.brasiliaDay",
+        "contract.RatingBucket",
+        "sf.features.product.reviews.product-reviews.ReviewMedia",
+        "contract.ReviewSort"
+      ],
+      "max_output_tokens": 1280,
+      "distinct_exact_replies": 6,
+      "stage_counts": {
+        "fail at imports": 2,
+        "fail at tests": 7
+      },
+      "prompt_tokens": 28155,
+      "completion_tokens": 5650,
+      "llm_seconds": 35.053,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a1-s1.md",
+          "sha256": "d0be5cda37a6ebf8eeb23eb1c6f069c1fb6f7bd99596229796ab49f6880c27ba",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "aa948ac11d683411ce7539652194387d390ceca9f3dbf7c27ba7d35905c9bc69"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a1-s2.md",
+          "sha256": "253f83ff2399e6239f185cad1f7b9068d420930daead6ce24f2eee9371f3eac2",
+          "result": "fail at imports",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "bf2c2449aed8906be47173ae33ee1f8c9be10f3ccdeebe63c8c1976c5e119000"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a1-s3.md",
+          "sha256": "c428379ae4f75696ac5cffb430a282d2d28e487d93e992ad8579cd0fa16b8f68",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "7424d607703cb77c78ddf748b96330edad657077138103324c27bbd08985c390"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a2-s1.md",
+          "sha256": "33658a03d40a2f90bd76dc9f51fa3bd2538ee0b4dc395619276457f6d03144ca",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "7424d607703cb77c78ddf748b96330edad657077138103324c27bbd08985c390"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a2-s2.md",
+          "sha256": "ccefc963f7d0a13065863dae4a1ad65e95212380b3f78f22532d482da4ca3f6e",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "7424d607703cb77c78ddf748b96330edad657077138103324c27bbd08985c390"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a2-s3.md",
+          "sha256": "bdf43b711876e8104398e34d2b455130c1a409179da6c4fa68cc50314baad8e3",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "fe2ef50281daed854f4d8b22d6faad401a3993a01fc1d60a08e7b538418b7629"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a3-s1.md",
+          "sha256": "3fe69b1cb0f7c950982d9a6e26639e1ec2ddeb52ccce3c83a6d243fc4e07c28b",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "fe2ef50281daed854f4d8b22d6faad401a3993a01fc1d60a08e7b538418b7629"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a3-s2.md",
+          "sha256": "77a15f1765e832b55046c0e8582e2814a236c847fdd6bac9b7fbfcbc1c39ee01",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "32a628da3fc072b80c619b9a5e2dcaf8c4406fb6781d74c5da6d5ce18ccac3bc"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.product.reviews.product-reviews.productReviews/r1-implement-a3-s3.md",
+          "sha256": "367f8df5f907a2cd621109df42c0ac34a44db453e260a6b31334ed092cdad2f3",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "e0867d7e6ac463fc4dfd8444bf357cff67210cef1ab765a9892394ae5d1b74b3"
+        }
+      ]
+    },
+    {
+      "id": "sf.features.sell.sell-landing.SellLanding",
+      "contract": "projects/amazon-mvp/spec/contracts/apps/storefront/src/features/sell/sell-landing.yaml",
+      "blocked_descendants": 1,
+      "direct_uses": [
+        "sf.features.sell.sell-content.SELL_LINKS",
+        "sf.features.sell.sell-landing.external",
+        "sf.features.sell.sell-content.HERO_STATS",
+        "sf.features.sell.sell-content.STORY_STATS",
+        "sf.features.sell.sell-content.BENEFIT_CARDS",
+        "sf.features.sell.sell-content.FAQ",
+        "sf.features.sell.sell-content.SellStat",
+        "sf.features.sell.sell-content.BenefitCard",
+        "sf.features.sell.sell-content.FaqEntry"
+      ],
+      "max_output_tokens": 3328,
+      "distinct_exact_replies": 7,
+      "stage_counts": {
+        "fail at tests": 8,
+        "fail at signature": 1
+      },
+      "prompt_tokens": 45618,
+      "completion_tokens": 18841,
+      "llm_seconds": 127.464,
+      "attempts": [
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a1-s1.md",
+          "sha256": "4d3245257392ed098448bb085a5ad61de54c41995aa4b5ebae607c026d44fe61",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "2bae2d66930d914bfbaef2501a957e1cbffc4846d12f20714056c85ea56e1e04"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a1-s2.md",
+          "sha256": "3c8ef9e98a989fcfc9d09b73d762caaa23c14a3134e2f0af1110d2b1d6d14b41",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "78ea5064cc05754799ea6d6885bf3c1030b2859adb8fe51be4b1f97a9e474f6b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a1-s3.md",
+          "sha256": "c85c85bcb7fb0740aba3ac399951a7d7c79bbeb8e2cb02756aa1a79a0103acc4",
+          "result": "fail at signature",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "dc5d2713f2d8d6a5c7908150238a5868451d13187d6a89f80e926c5430d2b14b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a2-s1.md",
+          "sha256": "2be78ff22381ad01633fe607f2d1b0a22ff985d817b5720580d187e401236d39",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "78ea5064cc05754799ea6d6885bf3c1030b2859adb8fe51be4b1f97a9e474f6b"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a2-s2.md",
+          "sha256": "9b9b7e87c6e3369384c3da493bfbddcbc56f340418ad94d24c899bd48dc351c7",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": false,
+          "reply_sha256": "4317c9aa2d1de16ec2d1abad08b0d7d2fb0304fce480a1c1ea3602fceae57b8d"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a2-s3.md",
+          "sha256": "f384b476916383b878f78e2db96bff5e805f4fb7e5e5f7c12238945644959322",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "6f5006724b1cdd1c27f56811efb1b63e3335d777d60d6dd97af678c0968465fb"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a3-s1.md",
+          "sha256": "bf95b7467a61b7632a9e66ee5140389b121b40278fd31cbbd6dc3198948cb1cc",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "00df09ed892e3d1dfcc105ab2ea1f9047109e78dd207d53ef4ff92752fdc5eaa"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a3-s2.md",
+          "sha256": "14ea7bf2fe67511a3dc7067acaf951b505f6a3f9a313665afb156fd6a485d21d",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "b09f212eaffc5b4264caf68c536ad1b61dbbdbf129342677081c68bccd64bd79"
+        },
+        {
+          "path": "projects/amazon-mvp/runs/pcad-qwen25-7b-r1/state/attempts/sf.features.sell.sell-landing.SellLanding/r1-implement-a3-s3.md",
+          "sha256": "0eaa8c6ab84feecb78c7aca7de425b9093d89ac30b4c35deef92f49359ac301f",
+          "result": "fail at tests",
+          "finish_reason": "stop",
+          "error_trimmed": true,
+          "reply_sha256": "00df09ed892e3d1dfcc105ab2ea1f9047109e78dd207d53ef4ff92752fdc5eaa"
+        }
+      ]
+    }
+  ],
+  "confirmed_dependency_defect": {
+    "unit": "sf.features.home.catalog-mock.varied",
+    "has_own_tests": false,
+    "reproduction": "Accepted TypeScript transpiled with installed TypeScript; glyph sequence echo1, echo2, tv",
+    "expected_ids": [
+      "echo1",
+      "tv",
+      "echo2"
+    ],
+    "actual_ids": [
+      "echo2"
+    ],
+    "affected_escalated_unit": "sf.features.home.catalog-mock.DEALS_OF_THE_DAY",
+    "attribution": "Dependency contract violated; target matches prescribed expression in first and last candidates."
+  }
+}

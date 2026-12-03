@@ -100,7 +100,24 @@ def dependents(units: dict[str, Unit], uid: str) -> set[str]:
     return seen
 
 
-def ready(units: dict[str, Unit], statuses: dict[str, str]) -> list[str]:
+def descendant_counts(units: dict[str, Unit]) -> dict[str, int]:
+    """Count each unit's transitive dependents once, for critical-path scheduling."""
+    reverse: dict[str, list[str]] = {uid: [] for uid in units}
+    for uid in units:
+        for dep in _deps(units, uid):
+            reverse[dep].append(uid)
+    descendants: dict[str, set[str]] = {}
+    for uid in reversed(topo_order(units)):
+        descendants[uid] = {
+            child for child in reverse[uid]
+        } | {
+            descendant for child in reverse[uid] for descendant in descendants[child]
+        }
+    return {uid: len(children) for uid, children in descendants.items()}
+
+
+def ready(units: dict[str, Unit], statuses: dict[str, str],
+          impact: dict[str, int] | None = None) -> list[str]:
     """Pending units whose dependencies, direct and indirect, are all finished; shallowest first.
 
     Checking only direct dependencies is not enough: after a reset, a finished unit
@@ -112,7 +129,7 @@ def ready(units: dict[str, Unit], statuses: dict[str, str]) -> list[str]:
         if statuses.get(uid, "pending") == "pending"
         and all(statuses.get(d) in DONE for d in closure(units, [uid]) - {uid})
     ]
-    return sorted(found, key=lambda uid: (depth[uid], uid))
+    return sorted(found, key=lambda uid: (depth[uid], -impact.get(uid, 0) if impact else 0, uid))
 
 
 def blocked(units: dict[str, Unit], statuses: dict[str, str]) -> set[str]:

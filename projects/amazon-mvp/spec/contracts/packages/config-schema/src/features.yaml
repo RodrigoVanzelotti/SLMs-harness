@@ -155,9 +155,7 @@ units:
     - `enabledFeatures()`: names of the enabled features, sorted.
     - `snapshot()`: the parsed config object.
   tests:
-  - tests/apps/storefront/test/account-issues.FeatureRegistry.unit.spec.ts
   - tests/apps/storefront/test/corporate-pages.FeatureRegistry.unit.spec.ts
   - tests/apps/storefront/test/features.FeatureRegistry.unit.spec.ts
-  - tests/apps/storefront/test/legal-pages.FeatureRegistry.unit.spec.ts
   - tests/packages/config-schema/src/config.FeatureRegistry.unit.spec.ts
   max_output_tokens: 512

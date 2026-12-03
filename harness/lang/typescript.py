@@ -373,8 +373,16 @@ class TypeScriptAdapter:
         if not problems:
             return None
         lines = []
+        source = code.splitlines()
         for d in problems:
-            lines.append(f"SyntaxError: {d['message']} (line {d['line']})" + (f"\n    {d['text']}" if d["text"] else ""))
+            line = d["line"]
+            first, last = max(1, line - 1), min(len(source), line + 1)
+            width = len(str(last))
+            excerpt = "\n".join(
+                f"{'>' if number == line else ' '} {number:>{width}} | {source[number - 1]}"
+                for number in range(first, last + 1)
+            )
+            lines.append(f"SyntaxError: {d['message']} (line {line}, column {d['column']})\n{excerpt}")
         return "\n".join(lines)
 
     def sanitize(self, code: str, unit: Unit, reserved: set[str]) -> tuple[str, list[str]]:
